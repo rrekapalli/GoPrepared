@@ -1,0 +1,54 @@
+{
+  "templateKey": "travel-business-singapore",
+  "classification": {
+    "journeyType": "Travel",
+    "journeySubtype": "Business Travel",
+    "activity": "Business Travel",
+    "location": "Singapore",
+    "title": "Business trip to Singapore",
+    "confidence": 0.9
+  },
+  "cards": [
+    {
+      "title": "Trip Brief",
+      "summary": "Business travel to Singapore: arrival card, meetings in CBD, and conservative dress for offices.",
+      "category": "Travel Info",
+      "icon": "info",
+      "displayOrder": 0,
+      "detail": {
+        "dos": [],
+        "donts": [],
+        "emergencyContacts": [],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": "Business travel to Singapore: arrival card, meetings in CBD, and conservative dress for offices."
+          }
+        ]
+      }
+    },
+    {
+      "title": "Meetings & Expenses",
+      "summary": "Agenda, receipts, and client etiquette.",
+      "category": "Documents",
+      "icon": "document",
+      "displayOrder": 1
+    }
+  ],
+  "checklist": [
+    {
+      "title": "Confirm meetings and calendar holds",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Pack adapters and expense receipts folder",
+      "description": "",
+      "category": "Packing",
+      "displayOrder": 1,
+      "completed": false
+    }
+  ]
+}

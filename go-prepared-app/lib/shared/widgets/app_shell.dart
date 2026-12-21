@@ -58,7 +58,7 @@ class AppTopHeader extends StatelessWidget {
                   ),
                 ),
                 IconButton(
-                  onPressed: onNotifications,
+                  onPressed: onNotifications ?? () => context.push('/notifications'),
                   icon: const Icon(Icons.notifications_none, color: AppColors.primary),
                 ),
               ],

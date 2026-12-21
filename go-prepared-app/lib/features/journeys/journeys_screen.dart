@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_config.dart';
-import '../../core/network/api_client.dart';
+import '../../core/offline/prep_kit_cache.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/ai_models.dart';
 import '../../data/repositories/journey_repository.dart';
@@ -52,6 +52,19 @@ class _JourneysScreenState extends ConsumerState<JourneysScreen> {
       }
 
       final list = await ref.read(journeyRepositoryProvider).listJourneys();
+      await PrepKitCache.saveJourneys(list
+          .map((j) => {
+                'id': j.id,
+                'title': j.title,
+                'originalQuery': j.originalQuery,
+                'status': j.status,
+                'progressPercent': j.progressPercent,
+                'journeyType': j.journeyType,
+                'journeySubtype': j.journeySubtype,
+                'activity': j.activity,
+                'location': j.location,
+              })
+          .toList());
       if (!mounted) return;
       setState(() {
         _journeys = list;
@@ -61,8 +74,9 @@ class _JourneysScreenState extends ConsumerState<JourneysScreen> {
       if (!mounted) return;
       final offline = e.type == DioExceptionType.connectionError ||
           e.type == DioExceptionType.connectionTimeout;
+      final cached = await PrepKitCache.journeys();
       setState(() {
-        _journeys = [];
+        _journeys = cached.map(JourneyModel.fromJson).toList();
         _apiUnreachable = offline;
         _loading = false;
       });
@@ -354,6 +368,27 @@ class _JourneyCard extends StatelessWidget {
                         fontSize: 12,
                         fontStyle: FontStyle.italic,
                       ),
+                    ),
+                    const SizedBox(height: 8),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(4),
+                            child: LinearProgressIndicator(
+                              value: (journey.progressPercent.clamp(0, 100)) / 100,
+                              minHeight: 6,
+                              backgroundColor: Colors.grey.shade200,
+                              color: AppColors.primary,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Text(
+                          '${journey.progressPercent}%',
+                          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.primary),
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 10),
                     Align(

@@ -1,6 +1,6 @@
 # Preparation API Platform
 
-**Status:** Planned
+**Status:** Live
 
 The long-term vision is that any external application can send a query such as “Vacation to Bali” and receive a structured preparation package.
 

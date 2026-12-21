@@ -1,6 +1,6 @@
 # Journey Domains
 
-**Status:** Partial
+**Status:** Live
 
 GoPrepared is meant to cover any preparation: a place, an event, a sport, a procedure, an exam, a government process, a life milestone. Domains are journey types and subtypes.
 

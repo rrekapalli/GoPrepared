@@ -33,6 +33,11 @@ public class CommunityInsightEntity {
     private String content;
 
     private int votes;
+
+    @Column(name = "confirmation_count", nullable = false)
+    @Builder.Default
+    private int confirmationCount = 0;
+
     private String status;
     private String severity;
 

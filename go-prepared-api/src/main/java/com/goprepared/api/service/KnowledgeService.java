@@ -25,7 +25,10 @@ public class KnowledgeService {
             "Education", "graduation",
             "Career", "briefcase",
             "Finance", "bank",
-            "Health", "heart");
+            "Health", "heart",
+            "Government", "account_balance",
+            "Events", "event",
+            "Personal", "person");
 
     private final KnowledgeNodeRepository knowledgeNodeRepository;
     private final KnowledgeEdgeRepository knowledgeEdgeRepository;
@@ -39,7 +42,10 @@ public class KnowledgeService {
                 category("Education"),
                 category("Health"),
                 category("Career"),
-                category("Finance"));
+                category("Finance"),
+                category("Government"),
+                category("Events"),
+                category("Personal"));
     }
 
     private KnowledgeCategoryResponse category(String name) {

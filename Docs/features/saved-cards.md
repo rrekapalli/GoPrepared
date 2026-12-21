@@ -1,6 +1,6 @@
 # Saved Cards and Offline Prep Kits
 
-**Status:** Planned
+**Status:** Live
 
 The product spec (MVP 2) lets users bookmark cards and keep preparations available later. Home currently markets **Save for Later** — “Access your prep kits offline, anytime, anywhere.” That capability is not implemented.
 

@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/config/app_config.dart';
 import '../../core/routing/route_policy.dart';
 import '../../features/auth/auth_providers.dart';
 import '../../features/auth/login_screen.dart';
@@ -14,7 +15,11 @@ import '../../features/discover/discover_screen.dart';
 import '../../features/explore/explore_screen.dart';
 import '../../features/journey_hub/journey_hub_screen.dart';
 import '../../features/journeys/journeys_screen.dart';
+import '../../features/notifications/notifications_screen.dart';
 import '../../features/profile/profile_screen.dart';
+import '../../features/saved/saved_cards_screen.dart';
+import '../../features/tickets/ticket_detail_screen.dart';
+import '../../features/tickets/tickets_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 
 final rootNavigatorKey = GlobalKey<NavigatorState>();
@@ -112,7 +117,12 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           StatefulShellBranch(routes: [GoRoute(path: '/journeys', builder: (_, __) => const JourneysScreen())]),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/explore', builder: (_, __) => const ExploreScreen()),
+              GoRoute(
+                path: '/explore',
+                builder: (_, __) => AppConfig.enableKnowledge
+                    ? const ExploreScreen()
+                    : const Scaffold(body: Center(child: Text('Explore is currently unavailable'))),
+              ),
             ],
           ),
           StatefulShellBranch(routes: [GoRoute(path: '/me', builder: (_, __) => const ProfileScreen())]),
@@ -149,13 +159,22 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           );
         },
       ),
+      GoRoute(path: '/saved', builder: (_, __) => const SavedCardsScreen()),
+      GoRoute(path: '/notifications', builder: (_, __) => const NotificationsScreen()),
+      GoRoute(path: '/me/tickets', builder: (_, __) => const TicketsScreen()),
+      GoRoute(
+        path: '/me/tickets/:id',
+        builder: (_, state) => TicketDetailScreen(ticketId: int.parse(state.pathParameters['id']!)),
+      ),
       GoRoute(
         path: '/journeys/:id/checklist',
-        builder: (_, state) => ChecklistScreen(
-          journeyId: int.parse(state.pathParameters['id']!),
-          categoryFilter: state.uri.queryParameters['category'],
-          pageTitle: state.uri.queryParameters['title'],
-        ),
+        builder: (_, state) => AppConfig.enableChecklist
+            ? ChecklistScreen(
+                journeyId: int.parse(state.pathParameters['id']!),
+                categoryFilter: state.uri.queryParameters['category'],
+                pageTitle: state.uri.queryParameters['title'],
+              )
+            : const Scaffold(body: Center(child: Text('Checklist is currently unavailable'))),
       ),
     ],
   );

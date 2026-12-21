@@ -1,0 +1,72 @@
+{
+  "templateKey": "finance-emergency-fund",
+  "classification": {
+    "journeyType": "Finance",
+    "journeySubtype": "Saving",
+    "activity": "Emergency Fund",
+    "location": "",
+    "title": "Preparing for Emergency Fund",
+    "confidence": 0.9
+  },
+  "cards": [
+    {
+      "title": "Overview",
+      "summary": "Calculate monthly burn, pick a high-yield account, and automate transfers until the target is reached.",
+      "category": "Finance",
+      "icon": "info",
+      "displayOrder": 0,
+      "detail": {
+        "dos": [],
+        "donts": [],
+        "emergencyContacts": [],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": "Calculate monthly burn, pick a high-yield account, and automate transfers until the target is reached."
+          },
+          {
+            "title": "Focus areas",
+            "body": "Monthly burn, HYSA, Auto-transfer, Target amount"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Preparation Checklist",
+      "summary": "Documents, timing, and essentials for Emergency Fund.",
+      "category": "Checklist",
+      "icon": "checklist",
+      "displayOrder": 1
+    },
+    {
+      "title": "Risks & Contingencies",
+      "summary": "What can go wrong and how to recover.",
+      "category": "Safety",
+      "icon": "safety",
+      "displayOrder": 2
+    }
+  ],
+  "checklist": [
+    {
+      "title": "Review requirements for Emergency Fund",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Gather documents and confirmations",
+      "description": "",
+      "category": "Documents",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Set reminders for key deadlines",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 2,
+      "completed": false
+    }
+  ]
+}

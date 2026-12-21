@@ -1684,3 +1684,111 @@ Contract: `contracts/ai/CommunityInsight.schema.json` (`insightType`, `title`, `
 ---
 
 ## 5. Checklist samples in templates (travel only?)
+
+**Yes for structured checklist rows:** only `_travel_template()` adds a top-level `"checklist"` array (4 `ChecklistItem`-shaped objects). Verified: **25/90** templates have that key (all `travel-*.json`).
+
+Sports/education include **Checklist-category cards** (icon `checklist`) but **no** embedded checklist item arrays in the generator. Runtime checklists come from API `ChecklistGenerationWorkflow` (rule-based), per `Docs/features/checklist.md`.
+
+`Docs/ai-contracts.md` still lists offline **ChecklistItem** as **“Future”** though travel seeds already emit them.
+
+---
+
+## 6. `contracts/ai` schemas and missing contracts
+
+**Present** (`d:\Code\Personal\GoPrepared\contracts\ai\`):
+
+- `JourneyClassification.schema.json`
+- `PreparationCard.schema.json` (incl. `CardDetail`)
+- `ChecklistItem.schema.json`
+- `KnowledgeNode.schema.json`
+- `KnowledgeEdge.schema.json`
+- `CommunityInsight.schema.json`
+- `responses/ClassifyResponse.schema.json`
+- `responses/GenerateCardsResponse.schema.json`
+
+**No JSON schemas found for planned features:**
+
+| Feature | Docs | Gap |
+|---------|------|-----|
+| Saved cards | `Docs/features/saved-cards.md` | No bookmark/saved-card type |
+| Notifications/reminders | `Docs/features/reminders-and-notifications.md` | No notification/preference schema |
+| Embeddings / semantic search | `Docs/features/semantic-search.md` | No embedding or search-result contract |
+| Reputation / verification | `Docs/features/community-reputation.md` | No contributor/reputation types |
+| Support tickets | `Docs/features/latent-client-surfaces.md` | Client models only; no `contracts/` ticket schema |
+| Public Preparation API bundle | `Docs/features/preparation-api-platform.md`, `Docs/GoPrepared-App.md` | No composite “preparation package” response schema |
+| Knowledge extraction output | Workflow 5 in `GoPrepared-App.md` | No dedicated extract response (only node/edge types) |
+| Journey template envelope | `templateKey` + classification + cards + optional checklist | Not a named schema (composite JSON only) |
+
+Overview: `d:\Code\Personal\GoPrepared\contracts\README.md`, `Docs/ai-contracts.md`.
+
+---
+
+## 7. Content CLI commands and validate coverage
+
+**Entry:** `goprepared_content.cli` — `d:\Code\Personal\GoPrepared\go-prepared-content\goprepared_content\cli.py`
+
+| Command | Behavior |
+|---------|----------|
+| `all` | Writes all outputs under `go-prepared-content\output\` |
+| `validate` | Existence check only for `manifest.json`, `journey-templates/travel-paris.json`, `knowledge/graph.json` |
+
+**Also:** `d:\Code\Personal\GoPrepared\scripts\generate-content.ps1` → `pip install -e .` + `python -m goprepared_content.cli all`.
+
+**Console script:** `goprepared-content` (`pyproject.toml`).
+
+**Validate gaps:** Does not check `categories/catalog.json`, `knowledge/trending.json`, `community/featured.json`, template count vs manifest, or JSON/schema validity. Pydantic models validate at generation time in code paths, but there is no CLI schema-validation command.
+
+**Unused dep:** `httpx` is declared in `pyproject.toml` but not referenced in package code.
+
+---
+
+## 8. Tests in `go-prepared-content`
+
+**Single file:** `d:\Code\Personal\GoPrepared\go-prepared-content\tests\test_generators.py`
+
+- `test_journey_templates_have_cards`: ≥90 templates, each with `classification` and ≥2 cards.
+- `test_knowledge_graph_size`: ≥100 nodes and ≥100 edges.
+
+No tests for `validate`, community seeds, categories/trending, checklist travel-only behavior, or contract round-trip vs JSON Schema files.
+
+---
+
+## 9. MVP 2/3/4 roadmap beyond `Docs/features`
+
+`Docs/features/` already maps MVP themes (checklist, saved cards, semantic search, community reputation, preparation API, etc.). Items **more prominent or only** in other docs:
+
+**`Docs/GoPrepared-App.md`**
+
+- MVP 2: full **journey dashboard** (progress, cards, checklist, tips/warnings counts), **saved cards**, **reminders**, progress including saved items.
+- MVP 3: **embeddings** (journey/card/node) + pgvector, **similar journey search before generation**, **knowledge recommendations**.
+- MVP 4: **voting**, **verification** (“Verified by N travelers”), **reputation** (contribution/impact/verified status), community sections in journeys.
+- **Success Metrics** per MVP (creation rate, completion, reuse, contribution rate) — not duplicated under `Docs/features/`.
+- **Database Design** table listing (users, journeys, cards, knowledge_*, community_insights, etc.).
+- **Numbered AI Workflows 1–5** (classification through knowledge extraction).
+- **REST API** bullet list (older shape; live detail in `Docs/api-contracts.md`).
+- **Long-term vision:** Preparation API Platform (external “Vacation to Bali” → full package).
+- **Infrastructure notes:** OpenAI initially, Ollama optional, **object storage later**, pgvector.
+
+**`Docs/ai-contracts.md`**
+
+- MVP labels on types (MVP2–4).
+- Producer matrix: runtime vs offline stubs.
+- Example `PreparationCard.detail` JSON.
+
+**`Docs/beta-readiness.md`**
+
+- Beta checklist and **known limitations** (map placeholder, local-only notification toggles, client-side impact score) — not framed as MVP roadmap in `features/`.
+
+**`Docs/features/README.md`**
+
+- Central status matrix (planned/partial/live) including latent **TicketsApi** / **AiApi** chat — overlaps `latent-client-surfaces.md`.
+
+---
+
+### Quick reference paths
+
+- Catalog: `d:\Code\Personal\GoPrepared\go-prepared-content\goprepared_content\data\knowledge_catalog.py`
+- CLI: `d:\Code\Personal\GoPrepared\go-prepared-content\goprepared_content\cli.py`
+- Offline content doc: `d:\Code\Personal\GoPrepared\Docs\features\offline-content-generation.md`
+- Domain coverage: `d:\Code\Personal\GoPrepared\Docs\features\journey-domains.md`
+- Prompts note: `d:\Code\Personal\GoPrepared\go-prepared-content\prompts\README.md` (“embed JSON schemas from contracts/ai/”) — no additional prompt files in tree beyond that README.

@@ -1,6 +1,6 @@
 # Reminders and Notifications
 
-**Status:** Partial
+**Status:** Live
 
 MVP 2 includes optional reminders so a preparation stays on track: incomplete passport checklist, race day in three days, and similar nudges.
 

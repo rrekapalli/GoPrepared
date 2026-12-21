@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../core/offline/prep_kit_cache.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/models/ai_models.dart';
 import '../../data/repositories/journey_repository.dart';
@@ -39,8 +39,35 @@ class _ChecklistScreenState extends ConsumerState<ChecklistScreen> {
     try {
       await ref.read(sessionProvider.future);
       final checklist = await ref.read(journeyRepositoryProvider).getChecklist(widget.journeyId);
+      final existing = await PrepKitCache.kit(widget.journeyId) ?? <String, dynamic>{};
+      existing['checklist'] = {
+        'journeyId': checklist.journeyId,
+        'title': checklist.title,
+        'completionPercent': checklist.completionPercent,
+        'items': checklist.items
+            .map((i) => {
+                  'id': i.id,
+                  'title': i.title,
+                  'description': i.description,
+                  'category': i.category,
+                  'displayOrder': i.displayOrder,
+                  'completed': i.completed,
+                  'userAdded': i.userAdded,
+                })
+            .toList(),
+      };
+      await PrepKitCache.saveKit(widget.journeyId, existing);
       if (mounted) setState(() { _checklist = checklist; _loading = false; });
     } catch (_) {
+      final kit = await PrepKitCache.kit(widget.journeyId);
+      final cached = kit?['checklist'] as Map<String, dynamic>?;
+      if (cached != null && mounted) {
+        setState(() {
+          _checklist = ChecklistModel.fromJson(cached);
+          _loading = false;
+        });
+        return;
+      }
       if (mounted) setState(() => _loading = false);
     }
   }

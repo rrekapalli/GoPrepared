@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:go_router/go_router.dart';
+import '../../core/offline/prep_kit_cache.dart';
 import '../../data/demo/demo_data.dart';
 import '../../data/models/ai_models.dart';
 import '../../data/repositories/journey_repository.dart';
@@ -50,6 +50,28 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
       final repo = ref.read(journeyRepositoryProvider);
       final journey = await repo.getJourney(widget.journeyId);
       final cards = await repo.getCards(widget.journeyId);
+      await PrepKitCache.saveKit(widget.journeyId, {
+        'journey': {
+          'id': journey.id,
+          'title': journey.title,
+          'originalQuery': journey.originalQuery,
+          'status': journey.status,
+          'progressPercent': journey.progressPercent,
+          'location': journey.location,
+        },
+        'cards': cards
+            .map((c) => {
+                  'id': c.id,
+                  'title': c.title,
+                  'summary': c.summary,
+                  'category': c.category,
+                  'icon': c.icon,
+                  'displayOrder': c.displayOrder,
+                  'viewed': c.viewed,
+                  'saved': c.saved,
+                })
+            .toList(),
+      });
       if (mounted) {
         setState(() {
           _journey = journey;
@@ -59,7 +81,36 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
         });
       }
     } catch (_) {
+      final kit = await PrepKitCache.kit(widget.journeyId);
+      if (kit != null && mounted) {
+        final journeyJson = kit['journey'] as Map<String, dynamic>?;
+        final cardsJson = (kit['cards'] as List?)?.cast<Map<String, dynamic>>() ?? [];
+        setState(() {
+          _journey = journeyJson == null ? null : JourneyModel.fromJson(journeyJson);
+          _cards = cardsJson.map(CardModel.fromJson).toList();
+          _loading = false;
+        });
+        return;
+      }
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _toggleSave(CardModel card) async {
+    if (DemoData.isDemoCard(card.id)) return;
+    try {
+      final repo = ref.read(journeyRepositoryProvider);
+      if (card.saved) {
+        await repo.unsaveCard(card.id);
+      } else {
+        await repo.saveCard(card.id);
+      }
+      if (!mounted) return;
+      setState(() {
+        _cards = _cards.map((c) => c.id == card.id ? c.copyWith(saved: !c.saved) : c).toList();
+      });
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Could not update saved card')));
     }
   }
 
@@ -97,6 +148,7 @@ class _DeckScreenState extends ConsumerState<DeckScreen> {
                 index: _index,
                 onIndexChanged: (i) => setState(() => _index = i),
                 onOpenCard: _openCard,
+                onToggleSave: _toggleSave,
               ),
             ),
           ),

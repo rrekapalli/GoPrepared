@@ -1,6 +1,6 @@
 # Journey Progress
 
-**Status:** Partial
+**Status:** Live
 
 Progress tells the user how far they are through a preparation: cards viewed, checklist items done, and an overall percent.
 

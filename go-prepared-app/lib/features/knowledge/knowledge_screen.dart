@@ -19,13 +19,23 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
   List<KnowledgeCategoryModel> _categories = [];
   List<KnowledgeEdgeModel> _edges = [];
   List<KnowledgeTemplateModel> _templates = [];
+  List<KnowledgeNodeModel> _nodes = [];
+  List<Map<String, dynamic>> _searchHits = [];
   String? _selectedCategory;
+  String? _selectedNode;
   bool _loading = true;
+  final _search = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     _load();
+  }
+
+  @override
+  void dispose() {
+    _search.dispose();
+    super.dispose();
   }
 
   Future<void> _load() async {
@@ -40,7 +50,10 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
           _selectedCategory = categories.isNotEmpty ? categories.first.name : null;
           _loading = false;
         });
-        if (_selectedCategory != null) _loadTemplates(_selectedCategory!);
+        if (_selectedCategory != null) {
+          _loadTemplates(_selectedCategory!);
+          _loadNodes(_selectedCategory!);
+        }
       }
     } catch (_) {
       if (mounted) setState(() => _loading = false);
@@ -54,9 +67,36 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
     } catch (_) {}
   }
 
+  Future<void> _loadNodes(String category) async {
+    try {
+      final nodes = await ref.read(knowledgeRepositoryProvider).nodes(category: category);
+      if (mounted) setState(() => _nodes = nodes);
+    } catch (_) {}
+  }
+
   Future<void> _selectCategory(String name) async {
-    setState(() => _selectedCategory = name);
+    setState(() {
+      _selectedCategory = name;
+      _selectedNode = null;
+    });
     await _loadTemplates(name);
+    await _loadNodes(name);
+  }
+
+  Future<void> _runSearch(String query) async {
+    if (query.trim().isEmpty) {
+      setState(() => _searchHits = []);
+      return;
+    }
+    try {
+      final hits = await ref.read(knowledgeRepositoryProvider).knowledgeSearch(query.trim());
+      if (mounted) setState(() => _searchHits = hits);
+    } catch (_) {
+      try {
+        final hits = await ref.read(journeyRepositoryProvider).search(query.trim());
+        if (mounted) setState(() => _searchHits = hits);
+      } catch (_) {}
+    }
   }
 
   List<String> _pathForCategory(String category) {
@@ -85,6 +125,12 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
         return Icons.account_balance;
       case 'health':
         return Icons.favorite_border;
+      case 'government':
+        return Icons.account_balance_outlined;
+      case 'events':
+        return Icons.event;
+      case 'personal':
+        return Icons.person_outline;
       default:
         return Icons.category_outlined;
     }
@@ -106,6 +152,29 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
             child: ListView(
               padding: const EdgeInsets.all(16),
               children: [
+                TextField(
+                  controller: _search,
+                  decoration: InputDecoration(
+                    hintText: 'Search preparations and topics',
+                    prefixIcon: const Icon(Icons.search),
+                    filled: true,
+                    fillColor: Colors.grey.shade100,
+                    border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+                  ),
+                  onSubmitted: _runSearch,
+                ),
+                if (_searchHits.isNotEmpty) ...[
+                  const SizedBox(height: 12),
+                  ..._searchHits.take(8).map((h) => ListTile(
+                        title: Text(h['title'] as String? ?? ''),
+                        subtitle: Text(h['snippet'] as String? ?? h['kind'] as String? ?? ''),
+                        onTap: () {
+                          final title = h['title'] as String? ?? '';
+                          if (title.isNotEmpty) context.go('/home?q=${Uri.encodeComponent(title)}');
+                        },
+                      )),
+                ],
+                const SizedBox(height: 16),
                 Container(
                   padding: const EdgeInsets.all(20),
                   decoration: BoxDecoration(color: Colors.grey.shade100, borderRadius: BorderRadius.circular(20)),
@@ -142,7 +211,7 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
                 GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisExtent: 120, crossAxisSpacing: 12, mainAxisSpacing: 12),
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 2, mainAxisExtent: 132, crossAxisSpacing: 12, mainAxisSpacing: 12),
                   itemCount: _categories.length,
                   itemBuilder: (_, i) {
                     final c = _categories[i];
@@ -170,11 +239,61 @@ class _KnowledgeScreenState extends ConsumerState<KnowledgeScreen> {
                     );
                   },
                 ),
+                if (_nodes.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  Text(_selectedCategory == null ? 'Topics' : '$_selectedCategory topics', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _nodes.take(24).map((n) {
+                      final selected = _selectedNode == n.name;
+                      return ActionChip(
+                        label: Text(n.name),
+                        backgroundColor: selected ? AppColors.primary.withValues(alpha: 0.12) : null,
+                        onPressed: () => setState(() => _selectedNode = n.name),
+                      );
+                    }).toList(),
+                  ),
+                ],
+                if (_selectedNode != null) ...[
+                  const SizedBox(height: 16),
+                  Text('Related to $_selectedNode', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: _edges
+                        .where((e) => e.sourceName == _selectedNode || e.targetName == _selectedNode)
+                        .map((e) => e.sourceName == _selectedNode ? e.targetName : e.sourceName)
+                        .toSet()
+                        .map((name) => ActionChip(
+                              label: Text(name),
+                              onPressed: () => setState(() => _selectedNode = name),
+                            ))
+                        .toList(),
+                  ),
+                  const SizedBox(height: 8),
+                  FilledButton(
+                    onPressed: () => context.go('/home?q=${Uri.encodeComponent(_selectedNode!)}'),
+                    child: Text('Prepare for $_selectedNode'),
+                  ),
+                ],
                 if (_templates.isNotEmpty) ...[
                   const SizedBox(height: 24),
-                  const Text('Trending preparations', style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                  Text(
+                    _selectedNode == null ? 'Trending preparations' : 'Related preparations',
+                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                  ),
                   const SizedBox(height: 8),
-                  ..._templates.take(6).map((t) => Card(
+                  ..._templates
+                      .where((t) =>
+                          _selectedNode == null ||
+                          [t.title, t.location, t.activity, t.journeySubtype]
+                              .whereType<String>()
+                              .any((v) => v.toLowerCase().contains(_selectedNode!.toLowerCase())))
+                      .take(6)
+                      .map((t) => Card(
                         margin: const EdgeInsets.only(bottom: 8),
                         child: ListTile(
                           title: Text(t.title, style: const TextStyle(fontWeight: FontWeight.w600)),

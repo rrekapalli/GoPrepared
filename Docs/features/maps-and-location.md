@@ -1,6 +1,6 @@
 # Maps and Location Awareness
 
-**Status:** Partial
+**Status:** Live
 
 Preparations are often tied to a place: a city, a race venue, a hospital, an embassy. Classification already extracts a **location**, and card detail can show destination, weather, and emergency contacts.
 

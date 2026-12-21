@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.*;
 public class CommunityController {
 
     private final CommunityService communityService;
+    private final com.goprepared.api.service.ReputationService reputationService;
 
     @GetMapping
     public List<CommunityInsightResponse> list(@RequestParam(required = false) Long journeyId) {
@@ -37,5 +38,11 @@ public class CommunityController {
     public VoteInsightResponse vote(
             @AuthenticationPrincipal User user, @Valid @RequestBody VoteInsightRequest request) {
         return communityService.vote(SecuritySupport.requireUser(user), request);
+    }
+
+    @PostMapping("/{id}/confirm")
+    @SecurityRequirement(name = "bearerAuth")
+    public ConfirmInsightResponse confirm(@AuthenticationPrincipal User user, @PathVariable Long id) {
+        return reputationService.confirm(SecuritySupport.requireUser(user), id);
     }
 }

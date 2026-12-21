@@ -1,16 +1,84 @@
 package com.goprepared.api.ai.workflows;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.goprepared.api.ai.dto.AiContracts.ChecklistItem;
 import com.goprepared.api.ai.dto.AiContracts.JourneyClassification;
+import com.goprepared.api.ai.rag.StaticContentRetrievalService;
+import com.goprepared.api.domain.ContentTemplate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
+@Slf4j
 public class ChecklistGenerationWorkflow {
 
+    private final Optional<ChatClient.Builder> chatClientBuilder;
+    private final StaticContentRetrievalService staticContent;
+    private final ObjectMapper objectMapper;
+
+    @Value("${goprepared.ai.fallback-to-static:true}")
+    private boolean fallbackToStatic;
+
     public List<ChecklistItem> generate(JourneyClassification classification) {
+        return generate(classification, classification.title());
+    }
+
+    public List<ChecklistItem> generate(JourneyClassification classification, String originalQuery) {
+        Optional<ContentTemplate> template = staticContent.findBestTemplate(
+                originalQuery != null && !originalQuery.isBlank() ? originalQuery : classification.title());
+        if (template.isPresent()) {
+            List<ChecklistItem> fromTemplate = staticContent.checklistFromTemplate(template.get());
+            if (!fromTemplate.isEmpty()) {
+                return fromTemplate;
+            }
+        }
+        List<ChecklistItem> ai = generateWithAi(classification, template.orElse(null));
+        if (!ai.isEmpty()) {
+            return ai;
+        }
+        return ruleBased(classification);
+    }
+
+    private List<ChecklistItem> generateWithAi(JourneyClassification classification, ContentTemplate template) {
+        if (chatClientBuilder.isEmpty() || fallbackToStatic && template != null) {
+            return List.of();
+        }
+        try {
+            String prompt = """
+                Generate a preparation checklist as JSON: {"items":[{"title","description","category","displayOrder","completed":false}]}
+                Journey: %s / %s / %s / %s
+                Include 8-12 practical items.
+                """
+                    .formatted(
+                            classification.journeyType(),
+                            classification.journeySubtype(),
+                            classification.activity(),
+                            classification.location());
+            String response = chatClientBuilder.get().build().prompt(prompt).call().content();
+            @SuppressWarnings("unchecked")
+            Map<String, Object> parsed = objectMapper.readValue(response, Map.class);
+            Object items = parsed.get("items");
+            if (items == null) {
+                return List.of();
+            }
+            return objectMapper.convertValue(items, objectMapper.getTypeFactory()
+                    .constructCollectionType(List.class, ChecklistItem.class));
+        } catch (Exception ex) {
+            log.warn("AI checklist generation failed: {}", ex.getMessage());
+            return List.of();
+        }
+    }
+
+    private List<ChecklistItem> ruleBased(JourneyClassification classification) {
         String q = classification.title().toLowerCase(Locale.ROOT);
         if (q.contains("bali") || q.contains("vacation")) {
             return baliChecklist();

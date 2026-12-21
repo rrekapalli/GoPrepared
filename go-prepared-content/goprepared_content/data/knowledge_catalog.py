@@ -422,3 +422,61 @@ EDUCATION_TOPICS: list[dict[str, Any]] = [
     {"name": "Scrum Master (CSM)", "subtype": "Certification", "description": "Certified ScrumMaster agile credential.", "overview": "Two-day course mandatory. Scrum Guide read cover-to-cover. Servant leadership scenarios for exam.", "prepWeeks": 2, "topics": ["Scrum Guide", "Ceremonies", "Course attendance", "Exam format"]},
     {"name": "Teacher Certification", "subtype": "Certification", "description": "State teaching license and edTPA.", "overview": "Content area exam + pedagogy test. Student teaching documentation. Background check and fingerprinting.", "prepWeeks": 16, "topics": ["Content exam", "edTPA portfolio", "Student teaching", "State requirements"]},
 ]
+
+# ---------------------------------------------------------------------------
+# Career, Finance, Government, Events, Personal
+# ---------------------------------------------------------------------------
+CAREER_TOPICS: list[dict[str, Any]] = [
+    {"name": "Job Interview", "subtype": "Interview", "description": "Behavioral and technical interview preparation.", "overview": "Research the company, prepare STAR stories, and rehearse role-specific questions. Confirm interview format, time zone, and materials.", "prepWeeks": 2, "topics": ["STAR stories", "Company research", "Questions to ask", "Portfolio"]},
+    {"name": "Resume Refresh", "subtype": "Job Search", "description": "ATS-friendly resume and LinkedIn alignment.", "overview": "Quantify recent wins, match keywords to target roles, and keep LinkedIn consistent with the resume.", "prepWeeks": 1, "topics": ["ATS keywords", "Impact bullets", "LinkedIn headline", "References"]},
+    {"name": "First Day Onboarding", "subtype": "Job Search", "description": "Starting a new role with documents and setup ready.", "overview": "Collect ID, tax forms, and equipment requests. Review the first-week calendar and manager expectations.", "prepWeeks": 1, "topics": ["I-9 documents", "Benefits enrollment", "Laptop setup", "Team intros"]},
+    {"name": "Performance Review", "subtype": "Interview", "description": "Annual or mid-year review preparation.", "overview": "Collect accomplishments, feedback, and goals. Prepare a concise self-review and compensation talking points.", "prepWeeks": 2, "topics": ["Win log", "Peer feedback", "Goals", "Compensation"]},
+    {"name": "Career Switch", "subtype": "Job Search", "description": "Moving into a new field or function.", "overview": "Map transferable skills, close skill gaps, and line up informational interviews before applying.", "prepWeeks": 8, "topics": ["Skill map", "Portfolio project", "Informational interviews", "Target roles"]},
+    {"name": "Conference Talk", "subtype": "Interview", "description": "Preparing a professional conference presentation.", "overview": "Lock the abstract, rehearse timing, and pack adapters plus a backup deck offline.", "prepWeeks": 4, "topics": ["Abstract", "Slide timing", "Demo backup", "Speaker checklist"]},
+]
+
+FINANCE_TOPICS: list[dict[str, Any]] = [
+    {"name": "Emergency Fund", "subtype": "Saving", "description": "3–6 months expenses in liquid savings.", "overview": "Calculate monthly burn, pick a high-yield account, and automate transfers until the target is reached.", "prepWeeks": 4, "topics": ["Monthly burn", "HYSA", "Auto-transfer", "Target amount"]},
+    {"name": "Tax Filing", "subtype": "Taxes", "description": "Annual income tax preparation and deductions.", "overview": "Gather W-2/1099s, receipts, and prior-year return. Confirm filing deadline and e-file PIN.", "prepWeeks": 3, "topics": ["Income forms", "Deductions", "Filing deadline", "Direct deposit"]},
+    {"name": "Home Purchase", "subtype": "Saving", "description": "Mortgage pre-approval and closing preparation.", "overview": "Check credit, save closing costs, and collect pay stubs before touring homes.", "prepWeeks": 12, "topics": ["Credit report", "Pre-approval", "Closing costs", "Inspection"]},
+    {"name": "Retirement Catch-up", "subtype": "Investing", "description": "Increasing retirement contributions and allocation review.", "overview": "Confirm employer match, contribution limits, and target-date vs custom allocation.", "prepWeeks": 2, "topics": ["Employer match", "Contribution limit", "Allocation", "Beneficiaries"]},
+    {"name": "Debt Payoff Plan", "subtype": "Saving", "description": "Structured plan to reduce high-interest debt.", "overview": "List balances and APRs, pick avalanche or snowball, and automate minimums plus extra principal.", "prepWeeks": 2, "topics": ["Balance list", "APR order", "Autopay", "Emergency buffer"]},
+    {"name": "First Investment Account", "subtype": "Investing", "description": "Opening a brokerage or retirement account.", "overview": "Choose account type, fund an emergency reserve first, and start with a diversified low-cost fund.", "prepWeeks": 2, "topics": ["Account type", "KYC documents", "Index funds", "Contribution schedule"]},
+]
+
+GOVERNMENT_TOPICS: list[dict[str, Any]] = [
+    {"name": "Passport Renewal", "subtype": "Identity", "description": "Renewing a passport before international travel.", "overview": "Check photo rules, processing times, and name-match with tickets. Expedite only if travel is inside the window.", "prepWeeks": 8, "topics": ["Photo specs", "Processing time", "Name match", "Old passport"]},
+    {"name": "Visa Interview", "subtype": "Visa", "description": "Consular interview for a travel or work visa.", "overview": "Complete DS-160 or local equivalent, book biometrics, and organize financial and itinerary documents.", "prepWeeks": 6, "topics": ["Application form", "Appointment", "Supporting docs", "Interview answers"]},
+    {"name": "Voter Registration", "subtype": "Civic", "description": "Registering or updating voter details.", "overview": "Confirm eligibility, ID requirements, and registration deadline for the next election.", "prepWeeks": 2, "topics": ["Eligibility", "ID", "Deadline", "Polling place"]},
+    {"name": "Driver License Renewal", "subtype": "Identity", "description": "Renewing a driving license with the local agency.", "overview": "Book a slot, gather proof of address, and complete vision or knowledge tests if required.", "prepWeeks": 2, "topics": ["Appointment", "Proof of address", "Vision test", "Fees"]},
+    {"name": "Business License", "subtype": "Civic", "description": "Registering a small business with local authorities.", "overview": "Choose entity type, reserve the name, and file local permits before opening.", "prepWeeks": 4, "topics": ["Entity type", "Name search", "EIN/tax ID", "Local permits"]},
+    {"name": "Social Benefit Application", "subtype": "Civic", "description": "Applying for a government benefit or subsidy.", "overview": "Confirm eligibility, collect income proofs, and track the case number after submission.", "prepWeeks": 3, "topics": ["Eligibility", "Income proofs", "Application portal", "Follow-up"]},
+]
+
+EVENTS_TOPICS: list[dict[str, Any]] = [
+    {"name": "Wedding Day", "subtype": "Celebration", "description": "Personal wedding logistics and guest readiness.", "overview": "Confirm vendors, attire, timeline, and emergency kit. Share the day-of schedule with the wedding party.", "prepWeeks": 8, "topics": ["Vendor confirmations", "Attire", "Timeline", "Emergency kit"]},
+    {"name": "Conference Attendance", "subtype": "Professional Event", "description": "Attending a multi-day professional conference.", "overview": "Register, book travel, plan sessions, and prepare business cards or a digital badge.", "prepWeeks": 3, "topics": ["Registration", "Travel", "Session plan", "Networking"]},
+    {"name": "Music Festival", "subtype": "Celebration", "description": "Multi-day outdoor festival preparation.", "overview": "Check bag policy, weather, hydration, and camping or hotel logistics.", "prepWeeks": 2, "topics": ["Bag policy", "Weather layers", "Hydration", "Meetup plan"]},
+    {"name": "Graduation Ceremony", "subtype": "Celebration", "description": "Commencement day preparation for graduates and families.", "overview": "Confirm cap-and-gown pickup, guest tickets, and photo timing.", "prepWeeks": 2, "topics": ["Regalia", "Guest tickets", "Arrival time", "Photos"]},
+    {"name": "Product Launch Event", "subtype": "Professional Event", "description": "Hosting or attending a product launch.", "overview": "Lock the run-of-show, AV checks, demo backups, and guest list.", "prepWeeks": 4, "topics": ["Run of show", "AV check", "Demo backup", "Guest list"]},
+    {"name": "Family Reunion", "subtype": "Celebration", "description": "Planning a multi-household family gathering.", "overview": "Pick dates, lodging, dietary needs, and a shared itinerary.", "prepWeeks": 6, "topics": ["Dates", "Lodging", "Dietary needs", "Shared itinerary"]},
+]
+
+PERSONAL_TOPICS: list[dict[str, Any]] = [
+    {"name": "Moving House", "subtype": "Life Milestone", "description": "Relocating home with utilities and packing.", "overview": "Book movers, transfer utilities, and pack an essentials box for the first night.", "prepWeeks": 4, "topics": ["Movers", "Utilities", "Change of address", "Essentials box"]},
+    {"name": "New Baby", "subtype": "Family", "description": "Preparing home and documents for a newborn.", "overview": "Install the car seat, stock newborn supplies, and confirm pediatrician and leave paperwork.", "prepWeeks": 6, "topics": ["Car seat", "Pediatrician", "Leave paperwork", "Night supplies"]},
+    {"name": "Pet Adoption", "subtype": "Family", "description": "Bringing a new pet home.", "overview": "Pet-proof rooms, book a vet visit, and stock food, crate, and ID tags.", "prepWeeks": 2, "topics": ["Vet visit", "Pet-proofing", "Food transition", "ID tag"]},
+    {"name": "Digital Detox Retreat", "subtype": "Life Milestone", "description": "Preparing for time offline.", "overview": "Set auto-replies, download offline maps, and tell key contacts how to reach you.", "prepWeeks": 1, "topics": ["Auto-reply", "Offline maps", "Emergency contact", "Packing list"]},
+    {"name": "First Apartment", "subtype": "Life Milestone", "description": "Moving into a first independent rental.", "overview": "Budget deposit and utilities, inspect the unit, and set up renter insurance.", "prepWeeks": 3, "topics": ["Lease review", "Deposit", "Utilities", "Renter insurance"]},
+    {"name": "Caregiving Start", "subtype": "Family", "description": "Beginning care for a family member.", "overview": "Collect medical contacts, medication lists, and a weekly support schedule.", "prepWeeks": 2, "topics": ["Medication list", "Doctor contacts", "Support rota", "Legal documents"]},
+]
+
+BUSINESS_TRAVEL_TEMPLATES: list[dict[str, Any]] = [
+    {"name": "Singapore", "country": "Singapore", "overview": "Business travel to Singapore: arrival card, meetings in CBD, and conservative dress for offices.", "bestSeason": "Year-round", "topics": ["SG Arrival Card", "Meeting etiquette", "EZ-Link", "Expense receipts"]},
+    {"name": "London", "country": "United Kingdom", "overview": "Business travel to London: contactless transit, client dinners, and UK plug adapters.", "bestSeason": "Year-round", "topics": ["Contactless TfL", "Client dinner norms", "Adapter", "Expense policy"]},
+]
+
+PILGRIMAGE_TEMPLATES: list[dict[str, Any]] = [
+    {"name": "Varanasi", "country": "India", "description": "Sacred Ganges city pilgrimage.", "overview": "Plan ghat visits at dawn, dress modestly, and keep valuables secure in crowded lanes.", "bestSeason": "Oct–Mar", "prepDays": 14, "topics": ["Ghat etiquette", "Modest dress", "River safety", "Local guide"]},
+    {"name": "Makkah", "country": "Saudi Arabia", "description": "Umrah or Hajj pilgrimage preparation.", "overview": "Confirm visa and vaccination rules, pack ihram, and learn ritual sequence before travel.", "bestSeason": "Year-round except Hajj peak", "prepDays": 30, "topics": ["Visa", "Vaccinations", "Ihram", "Ritual sequence"]},
+]

@@ -1,6 +1,6 @@
 # Knowledge Graph
 
-**Status:** Partial
+**Status:** Live
 
 The Preparation Knowledge Graph is the long-term IP of GoPrepared: reusable concepts extracted from journeys, linked so the product can browse, recommend, and generate from prior knowledge.
 

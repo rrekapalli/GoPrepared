@@ -1,28 +1,26 @@
 /// Calls patched [completeRedirect] in web/msalv2_goprepared.js.
-@JS('aadOauth')
 library gp_msauth;
 
 import 'dart:async';
+import 'dart:js_interop';
 
-import 'package:js/js.dart';
-
-@JS('completeRedirect')
+@JS('aadOauth.completeRedirect')
 external void jsCompleteRedirect(
-  void Function(dynamic) onSuccess,
-  void Function(dynamic) onError,
+  JSFunction onSuccess,
+  JSFunction onError,
 );
 
 Future<void> completeMicrosoftOAuthRedirectJs() {
   final completer = Completer<void>();
   jsCompleteRedirect(
-    allowInterop((_) {
+    ((JSAny? _) {
       if (!completer.isCompleted) completer.complete();
-    }),
-    allowInterop((error) {
+    }).toJS,
+    ((JSAny? error) {
       if (!completer.isCompleted) {
         completer.completeError(error ?? 'Microsoft sign-in could not be completed.');
       }
-    }),
+    }).toJS,
   );
   return completer.future;
 }

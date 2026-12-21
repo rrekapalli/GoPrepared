@@ -11,6 +11,10 @@
 | knowledge_discovery_hub.png | `/explore` | ExploreScreen → KnowledgeScreen |
 | community_shared_insights.png | `/journeys/:id` (Community tab) | JourneyHubScreen → CommunityScreen |
 | me_personal_profile.png | `/me` | ProfileScreen |
+| — | `/saved` | SavedCardsScreen |
+| — | `/notifications` | NotificationsScreen |
+| — | `/me/tickets` | TicketsScreen |
+| — | `/me/tickets/:id` | TicketDetailScreen |
 
 Legacy redirects: `/discover` → `/home`, `/knowledge` → `/explore`, `/community` → `/journeys`
 

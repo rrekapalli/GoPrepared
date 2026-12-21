@@ -28,6 +28,18 @@ public class User {
     @Column(name = "profile_picture")
     private String profilePicture;
 
+    @Column(name = "contribution_score", nullable = false)
+    @Builder.Default
+    private int contributionScore = 0;
+
+    @Column(name = "impact_score", nullable = false)
+    @Builder.Default
+    private int impactScore = 0;
+
+    @Column(name = "verified_contributor", nullable = false)
+    @Builder.Default
+    private boolean verifiedContributor = false;
+
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 

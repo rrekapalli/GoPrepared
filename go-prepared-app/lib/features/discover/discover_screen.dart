@@ -46,15 +46,20 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
       await ref.read(sessionProvider.future);
       final repo = ref.read(journeyRepositoryProvider);
       final similar = await repo.findSimilarJourneys(query);
-      final existing = similar.where((s) => s.isExistingJourney).toList();
-      if (mounted && existing.isNotEmpty) {
-        final choice = await _showSimilarSheet(existing.first);
+      if (mounted && similar.isNotEmpty) {
+        final decision = await _showSimilarSheet(similar);
         if (!mounted) return;
-        if (choice == _SimilarChoice.resume) {
-          context.go('/journeys/${existing.first.id}');
+        if (decision == null || decision.choice == _SimilarChoice.cancel) return;
+        if (decision.choice == _SimilarChoice.resume && decision.match != null) {
+          context.go('/journeys/${decision.match!.id}');
           return;
         }
-        if (choice == _SimilarChoice.cancel) return;
+        if (decision.choice == _SimilarChoice.useTemplate && decision.match != null) {
+          final templateQuery = decision.match!.originalQuery.isNotEmpty
+              ? decision.match!.originalQuery
+              : decision.match!.title;
+          query = templateQuery;
+        }
       }
     } catch (_) {}
 
@@ -84,9 +89,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
     }
   }
 
-  Future<_SimilarChoice?> _showSimilarSheet(SimilarJourneyModel match) {
-    return showModalBottomSheet<_SimilarChoice>(
+  Future<_SimilarDecision?> _showSimilarSheet(List<SimilarJourneyModel> matches) {
+    return showModalBottomSheet<_SimilarDecision>(
       context: context,
+      isScrollControlled: true,
       builder: (ctx) => Padding(
         padding: const EdgeInsets.all(20),
         child: Column(
@@ -95,17 +101,30 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
           children: [
             Text('Similar preparation found', style: Theme.of(ctx).textTheme.titleLarge?.copyWith(color: AppColors.primary)),
             const SizedBox(height: 8),
-            Text('You already have "${match.title}". Resume it or create a new prep kit?'),
-            const SizedBox(height: 16),
+            const Text('Resume a saved journey, start from a catalog template, or create a new prep kit.'),
+            const SizedBox(height: 12),
+            ...matches.take(6).map((match) {
+              final isJourney = match.isExistingJourney;
+              return ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(match.title, style: const TextStyle(fontWeight: FontWeight.w600)),
+                subtitle: Text(isJourney ? 'Your journey · ${match.progressPercent}%' : 'Catalog template'),
+                trailing: Text(isJourney ? 'Resume' : 'Use template'),
+                onTap: () => Navigator.pop(
+                  ctx,
+                  _SimilarDecision(isJourney ? _SimilarChoice.resume : _SimilarChoice.useTemplate, match),
+                ),
+              );
+            }),
+            const SizedBox(height: 8),
             FilledButton(
-              onPressed: () => Navigator.pop(ctx, _SimilarChoice.resume),
-              child: Text('Resume ${match.title}'),
-            ),
-            TextButton(
-              onPressed: () => Navigator.pop(ctx, _SimilarChoice.createNew),
+              onPressed: () => Navigator.pop(ctx, const _SimilarDecision(_SimilarChoice.createNew, null)),
               child: const Text('Create new'),
             ),
-            TextButton(onPressed: () => Navigator.pop(ctx, _SimilarChoice.cancel), child: const Text('Cancel')),
+            TextButton(
+              onPressed: () => Navigator.pop(ctx, const _SimilarDecision(_SimilarChoice.cancel, null)),
+              child: const Text('Cancel'),
+            ),
           ],
         ),
       ),
@@ -184,7 +203,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
               const SizedBox(height: 24),
               _featureCard('Location Aware', 'Weather and local regulations integrated automatically.', Icons.explore, Colors.grey.shade100),
               _featureCard('Expert Verified', 'Medical and safety tips sourced from official guidelines.', Icons.verified_user, AppColors.primary, lightText: true),
-              _featureCard('Save for Later', 'Access your prep kits offline, anytime, anywhere.', Icons.bookmark_border, Colors.grey.shade100),
+              GestureDetector(
+                onTap: () => context.push('/saved'),
+                child: _featureCard('Save for Later', 'Access your saved cards and prep kits anytime.', Icons.bookmark_border, Colors.grey.shade100),
+              ),
               const SizedBox(height: 16),
               _exploreCard(context),
             ],
@@ -308,4 +330,10 @@ class _DiscoverScreenState extends ConsumerState<DiscoverScreen> {
   }
 }
 
-enum _SimilarChoice { resume, createNew, cancel }
+enum _SimilarChoice { resume, useTemplate, createNew, cancel }
+
+class _SimilarDecision {
+  const _SimilarDecision(this.choice, this.match);
+  final _SimilarChoice choice;
+  final SimilarJourneyModel? match;
+}

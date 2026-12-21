@@ -31,7 +31,7 @@ Related docs: [product spec](../GoPrepared-App.md), [architecture](../architectu
 |---------|--------|------|
 | Authentication (Google, Microsoft, session) | Live | [authentication.md](authentication.md) |
 | Guest access (Explore without signing in) | Live | [guest-access.md](guest-access.md) |
-| Profile and stats | Partial | [profile-and-stats.md](profile-and-stats.md) |
+| Profile and stats | Live | [profile-and-stats.md](profile-and-stats.md) |
 | App navigation and shell | Live | [app-navigation.md](app-navigation.md) |
 
 ### Preparation journeys
@@ -44,21 +44,21 @@ Related docs: [product spec](../GoPrepared-App.md), [architecture](../architectu
 | Journey hub | Live | [journey-hub.md](journey-hub.md) |
 | Preparation deck | Live | [preparation-deck.md](preparation-deck.md) |
 | Card detail and expansion | Live | [card-detail.md](card-detail.md) |
-| Ask about a preparation | Partial | [ask-about-preparation.md](ask-about-preparation.md) |
+| Ask about a preparation | Live | [ask-about-preparation.md](ask-about-preparation.md) |
 | My Journeys | Live | [my-journeys.md](my-journeys.md) |
 | Checklist | Live | [checklist.md](checklist.md) |
-| Journey progress | Partial | [journey-progress.md](journey-progress.md) |
-| Journey domains (travel, health, sports, …) | Partial | [journey-domains.md](journey-domains.md) |
+| Journey progress | Live | [journey-progress.md](journey-progress.md) |
+| Journey domains (travel, health, sports, …) | Live | [journey-domains.md](journey-domains.md) |
 
 ### Knowledge and community
 
 | Feature | Status | File |
 |---------|--------|------|
 | Explore and knowledge browsing | Live | [explore-knowledge.md](explore-knowledge.md) |
-| Knowledge graph | Partial | [knowledge-graph.md](knowledge-graph.md) |
+| Knowledge graph | Live | [knowledge-graph.md](knowledge-graph.md) |
 | Community insights, contribute, vote | Live | [community-insights.md](community-insights.md) |
-| Reputation, verification, recommendations | Planned | [community-reputation.md](community-reputation.md) |
-| Semantic search and embeddings | Planned | [semantic-search.md](semantic-search.md) |
+| Reputation, verification, recommendations | Live | [community-reputation.md](community-reputation.md) |
+| Semantic search and embeddings | Live | [semantic-search.md](semantic-search.md) |
 
 ### Platform and content
 
@@ -72,11 +72,11 @@ Related docs: [product spec](../GoPrepared-App.md), [architecture](../architectu
 
 | Feature | Status | File |
 |---------|--------|------|
-| Saved cards and offline prep kits | Planned | [saved-cards.md](saved-cards.md) |
-| Reminders and notifications | Partial | [reminders-and-notifications.md](reminders-and-notifications.md) |
-| Maps and location awareness | Partial | [maps-and-location.md](maps-and-location.md) |
-| Preparation API platform | Planned | [preparation-api-platform.md](preparation-api-platform.md) |
-| Latent client surfaces (tickets, chat API) | Partial | [latent-client-surfaces.md](latent-client-surfaces.md) |
+| Saved cards and offline prep kits | Live | [saved-cards.md](saved-cards.md) |
+| Reminders and notifications | Live | [reminders-and-notifications.md](reminders-and-notifications.md) |
+| Maps and location awareness | Live | [maps-and-location.md](maps-and-location.md) |
+| Preparation API platform | Live | [preparation-api-platform.md](preparation-api-platform.md) |
+| Latent client surfaces (tickets, chat API) | Live | [latent-client-surfaces.md](latent-client-surfaces.md) |
 
 ## What a Journey contains
 

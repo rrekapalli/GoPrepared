@@ -1,6 +1,6 @@
 # Semantic Search and Embeddings
 
-**Status:** Planned
+**Status:** Live
 
 MVP 3 calls for embeddings and pgvector so GoPrepared can find similar journeys, cards, and knowledge nodes by meaning, not only by shared words.
 
@@ -13,9 +13,10 @@ MVP 3 calls for embeddings and pgvector so GoPrepared can find similar journeys,
 
 ## What exists today
 
-- Similar-journey search and template RAG use keyword / substring overlap.
-- PostgreSQL holds journeys, cards, templates, and the knowledge graph.
-- pgvector and embedding pipelines are not in the schema or services.
+- Flyway enables `pgvector` and stores 768-d embeddings on journeys, cards, knowledge nodes, and templates.
+- `EmbeddingService` calls Ollama (`nomic-embed-text`) and falls back to keyword search when embeddings are unavailable.
+- Similar journeys, `/search`, `/knowledge/search`, recommendations, and RAG retrieval prefer nearest neighbors.
+- Indexing runs on content import, journey generate, card expand, and knowledge extract.
 
 ## Related
 

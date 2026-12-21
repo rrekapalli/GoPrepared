@@ -45,5 +45,28 @@
       "icon": "checklist",
       "displayOrder": 2
     }
+  ],
+  "checklist": [
+    {
+      "title": "Build a weekly study schedule",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Collect official practice materials",
+      "description": "",
+      "category": "Resources",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Confirm test-day ID and arrival time",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 2,
+      "completed": false
+    }
   ]
 }

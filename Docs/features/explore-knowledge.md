@@ -14,9 +14,11 @@ Route: `/explore` (also reachable from Home **Explore Prep Guides**). Implemente
 |---------|----------|
 | **PREPARATION PATH** | Chip trail built from knowledge-graph edges for the selected category |
 | **Categories** | Grid of types with an illustrative journey count |
-| **Trending preparations** | Up to six templates for the selected category |
+| **Search** | Semantic/keyword hits from `GET /knowledge/search` |
+| **Topics** | Nodes for the selected category; tap to drill into related graph neighbors |
+| **Related preparations** | Templates filtered by the selected node, plus trending templates for the category |
 
-Selecting a category reloads templates. Tapping a template opens `/home?q={suggested query}` so the user can generate a personal prep kit.
+Selecting a category reloads templates and nodes. Tapping a node drills down; **Prepare for …** or a template opens `/home?q=` so the user can generate a personal prep kit.
 
 ## Public APIs
 
@@ -25,7 +27,8 @@ Selecting a category reloads templates. Tapping a template opens `/home?q={sugge
 | `GET /api/v1/knowledge/categories` | Category tiles |
 | `GET /api/v1/knowledge/templates?journeyType=` | Browseable templates |
 | `GET /api/v1/knowledge/relationships` | Graph edges for the path |
-| `GET /api/v1/knowledge/nodes` | Graph nodes (API available; Explore UI does not list raw nodes) |
+| `GET /api/v1/knowledge/nodes` | Graph nodes for category drill-down |
+| `GET /api/v1/knowledge/search` | Semantic and keyword search across nodes and templates |
 
 Category journey counts are illustrative, derived from node and template counts.
 

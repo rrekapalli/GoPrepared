@@ -2,6 +2,7 @@ package com.goprepared.api.ai.rag;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.goprepared.api.ai.dto.AiContracts.ChecklistItem;
 import com.goprepared.api.ai.dto.AiContracts.JourneyClassification;
 import com.goprepared.api.ai.dto.AiContracts.PreparationCard;
 import com.goprepared.api.domain.ContentTemplate;
@@ -20,6 +21,7 @@ public class StaticContentRetrievalService {
 
     private final ContentTemplateRepository contentTemplateRepository;
     private final ObjectMapper objectMapper;
+    private final EmbeddingService embeddingService;
 
     public List<ContentTemplate> findAllTemplates() {
         return contentTemplateRepository.findAll();
@@ -29,6 +31,16 @@ public class StaticContentRetrievalService {
         String q = query.toLowerCase(Locale.ROOT).trim();
         if (q.isEmpty()) {
             return contentTemplateRepository.findAll().stream().findFirst();
+        }
+
+        float[] vector = embeddingService.embed(query);
+        if (vector != null) {
+            for (EmbeddingService.ScoredId scored : embeddingService.nearest("content_templates", "id", vector, 1)) {
+                Optional<ContentTemplate> nearest = contentTemplateRepository.findById(scored.id());
+                if (nearest.isPresent()) {
+                    return nearest;
+                }
+            }
         }
 
         return contentTemplateRepository.findAll().stream()
@@ -114,6 +126,15 @@ public class StaticContentRetrievalService {
             return Collections.emptyList();
         }
         return objectMapper.convertValue(cards, new TypeReference<List<PreparationCard>>() {});
+    }
+
+    public List<ChecklistItem> checklistFromTemplate(ContentTemplate template) {
+        Map<String, Object> payload = template.getPayload();
+        Object checklist = payload.get("checklist");
+        if (checklist == null) {
+            return Collections.emptyList();
+        }
+        return objectMapper.convertValue(checklist, new TypeReference<List<ChecklistItem>>() {});
     }
 
     public String buildContextSnippet(ContentTemplate template) {

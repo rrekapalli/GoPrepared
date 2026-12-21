@@ -93,22 +93,120 @@ class JourneyRepository {
   }
 
   Future<ProfileStatsModel> profileStats() async {
-    final journeys = await listJourneys();
-    var cardsCompleted = 0;
-    var checklistDone = 0;
-    for (final j in journeys) {
-      try {
-        final status = await getJourneyStatus(j.id);
-        cardsCompleted += status.cardsCompleted;
-        checklistDone += status.checklistCompleted;
-      } catch (_) {}
+    final res = await _dio.get('/users/me/stats');
+    return ProfileStatsModel.fromJson(res.data as Map<String, dynamic>);
+  }
+
+  Future<void> saveCard(int cardId) async {
+    await _dio.post('/cards/$cardId/save');
+  }
+
+  Future<void> unsaveCard(int cardId) async {
+    await _dio.delete('/cards/$cardId/save');
+  }
+
+  Future<List<Map<String, dynamic>>> savedCards() async {
+    final res = await _dio.get('/saved-cards');
+    return (res.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> preferences() async {
+    final res = await _dio.get('/users/me/preferences');
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<void> updatePreferences({bool? reminders, bool? checklistUpdates, bool? communityAlerts}) async {
+    await _dio.put('/users/me/preferences', data: {
+      if (reminders != null) 'reminders': reminders,
+      if (checklistUpdates != null) 'checklistUpdates': checklistUpdates,
+      if (communityAlerts != null) 'communityAlerts': communityAlerts,
+    });
+  }
+
+  Future<List<Map<String, dynamic>>> notifications() async {
+    final res = await _dio.get('/notifications');
+    return (res.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> markNotificationRead(int id) async {
+    await _dio.post('/notifications/$id/read');
+  }
+
+  Future<List<Map<String, dynamic>>> search(String query) async {
+    final res = await _dio.get('/search', queryParameters: {'q': query});
+    return (res.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<List<Map<String, dynamic>>> recommendations(int journeyId) async {
+    final res = await _dio.get('/journeys/$journeyId/recommendations');
+    return (res.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> chat({
+    required String message,
+    int? journeyId,
+    int? cardId,
+    int? conversationId,
+  }) async {
+    final res = await _dio.post('/ai/chat', data: {
+      'message': message,
+      if (journeyId != null) 'journeyId': journeyId,
+      if (cardId != null) 'cardId': cardId,
+      if (conversationId != null) 'conversationId': conversationId,
+    });
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<List<Map<String, dynamic>>> conversations() async {
+    final res = await _dio.get('/ai/conversations');
+    return (res.data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> conversation(int id) async {
+    final res = await _dio.get('/ai/conversations/$id');
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<List<Map<String, dynamic>>> tickets() async {
+    final res = await _dio.get('/tickets');
+    final data = res.data;
+    if (data is Map && data['items'] is List) {
+      return (data['items'] as List).cast<Map<String, dynamic>>();
     }
-    return ProfileStatsModel(
-      journeysCreated: journeys.length,
-      cardsCompleted: cardsCompleted,
-      checklistItemsCompleted: checklistDone,
-      impactScore: cardsCompleted * 10 + checklistDone * 5 + journeys.length * 20,
-    );
+    return (data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<Map<String, dynamic>> createTicket({
+    required String subject,
+    required String description,
+    String? category,
+    String? priority,
+  }) async {
+    final res = await _dio.post('/tickets', data: {
+      'subject': subject,
+      'description': description,
+      if (category != null) 'category': category,
+      if (priority != null) 'priority': priority,
+    });
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> ticket(int id) async {
+    final res = await _dio.get('/tickets/$id');
+    return res.data as Map<String, dynamic>;
+  }
+
+  Future<List<Map<String, dynamic>>> ticketComments(int id) async {
+    final res = await _dio.get('/tickets/$id/comments');
+    final data = res.data;
+    if (data is Map && data['items'] is List) {
+      return (data['items'] as List).cast<Map<String, dynamic>>();
+    }
+    return (data as List).cast<Map<String, dynamic>>();
+  }
+
+  Future<void> addTicketComment(int id, String body) async {
+    await _dio.post('/tickets/$id/comments', data: {'body': body});
   }
 }
 
@@ -175,5 +273,15 @@ class KnowledgeRepository {
   Future<int> voteInsight(int insightId, {required bool helpful}) async {
     final res = await _dio.post('/community/vote', data: {'insightId': insightId, 'helpful': helpful});
     return res.data['votes'] as int? ?? 0;
+  }
+
+  Future<int> confirmInsight(int insightId) async {
+    final res = await _dio.post('/community/$insightId/confirm');
+    return res.data['confirmationCount'] as int? ?? 0;
+  }
+
+  Future<List<Map<String, dynamic>>> knowledgeSearch(String query) async {
+    final res = await _dio.get('/knowledge/search', queryParameters: {'q': query});
+    return (res.data as List).cast<Map<String, dynamic>>();
   }
 }

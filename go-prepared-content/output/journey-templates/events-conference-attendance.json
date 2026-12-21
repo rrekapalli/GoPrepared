@@ -1,0 +1,72 @@
+{
+  "templateKey": "events-conference-attendance",
+  "classification": {
+    "journeyType": "Events",
+    "journeySubtype": "Professional Event",
+    "activity": "Conference Attendance",
+    "location": "",
+    "title": "Preparing for Conference Attendance",
+    "confidence": 0.9
+  },
+  "cards": [
+    {
+      "title": "Overview",
+      "summary": "Register, book travel, plan sessions, and prepare business cards or a digital badge.",
+      "category": "Events",
+      "icon": "info",
+      "displayOrder": 0,
+      "detail": {
+        "dos": [],
+        "donts": [],
+        "emergencyContacts": [],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": "Register, book travel, plan sessions, and prepare business cards or a digital badge."
+          },
+          {
+            "title": "Focus areas",
+            "body": "Registration, Travel, Session plan, Networking"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Preparation Checklist",
+      "summary": "Documents, timing, and essentials for Conference Attendance.",
+      "category": "Checklist",
+      "icon": "checklist",
+      "displayOrder": 1
+    },
+    {
+      "title": "Risks & Contingencies",
+      "summary": "What can go wrong and how to recover.",
+      "category": "Safety",
+      "icon": "safety",
+      "displayOrder": 2
+    }
+  ],
+  "checklist": [
+    {
+      "title": "Review requirements for Conference Attendance",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Gather documents and confirmations",
+      "description": "",
+      "category": "Documents",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Set reminders for key deadlines",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 2,
+      "completed": false
+    }
+  ]
+}

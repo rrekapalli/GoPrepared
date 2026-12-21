@@ -22,6 +22,15 @@ public final class ApiDtos {
 
     public record UserResponse(Long id, String name, String email, String profilePicture) {}
 
+    public record UserStatsResponse(
+            int journeysCreated,
+            int cardsCompleted,
+            int checklistDone,
+            int savedCards,
+            int contributionScore,
+            int impactScore,
+            boolean verifiedContributor) {}
+
     public record CreateJourneyRequest(@NotBlank String query) {}
 
     public record JourneyResponse(
@@ -43,7 +52,10 @@ public final class ApiDtos {
             int cardsCompleted,
             int cardsTotal,
             int checklistCompleted,
-            int checklistTotal) {}
+            int checklistTotal,
+            int savedCards,
+            int tipCount,
+            int warningCount) {}
 
     public record CardResponse(
             Long id,
@@ -53,6 +65,7 @@ public final class ApiDtos {
             String icon,
             int displayOrder,
             boolean viewed,
+            boolean saved,
             Map<String, Object> detail) {}
 
     public record AskRequest(@NotBlank String question) {}
@@ -95,7 +108,8 @@ public final class ApiDtos {
             String content,
             String journeyContext,
             String severity,
-            int votes) {}
+            int votes,
+            int confirmationCount) {}
 
     public record ContributeInsightRequest(
             @NotBlank String insightType,
@@ -108,6 +122,60 @@ public final class ApiDtos {
     public record VoteInsightRequest(@NotNull Long insightId, boolean helpful) {}
 
     public record VoteInsightResponse(Long insightId, int votes, boolean helpful) {}
+
+    public record SavedCardResponse(
+            Long cardId, Long journeyId, String title, String summary, String category, String journeyTitle) {}
+
+    public record UserPreferencesResponse(boolean reminders, boolean checklistUpdates, boolean communityAlerts) {}
+
+    public record UpdatePreferencesRequest(Boolean reminders, Boolean checklistUpdates, Boolean communityAlerts) {}
+
+    public record NotificationResponse(
+            Long id, Long journeyId, String title, String body, String kind, boolean read, Instant createdAt) {}
+
+    public record PushTokenRequest(@NotBlank String platform, @NotBlank String token) {}
+
+    public record ConfirmInsightResponse(Long insightId, int confirmationCount, boolean confirmed) {}
+
+    public record ChatRequest(String message, Long journeyId, Long cardId, Long conversationId) {}
+
+    public record ChatResponse(Long conversationId, String answer) {}
+
+    public record ConversationSummaryResponse(Long id, String title, Long journeyId, Long cardId, Instant updatedAt) {}
+
+    public record ConversationMessageResponse(String role, String content, Instant createdAt) {}
+
+    public record ConversationDetailResponse(
+            Long id, String title, Long journeyId, Long cardId, List<ConversationMessageResponse> messages) {}
+
+    public record TicketResponse(
+            Long id,
+            String subject,
+            String description,
+            String category,
+            String priority,
+            String status,
+            Instant createdAt,
+            Instant updatedAt) {}
+
+    public record TicketListResponse(List<TicketResponse> items, int page, int pageSize, long total) {}
+
+    public record CreateTicketRequest(
+            @NotBlank String subject, @NotBlank String description, String category, String priority) {}
+
+    public record TicketCommentResponse(Long id, String body, String authorName, Instant createdAt) {}
+
+    public record TicketCommentListResponse(List<TicketCommentResponse> items) {}
+
+    public record CreateTicketCommentRequest(@NotBlank String body) {}
+
+    public record UpdateTicketStatusRequest(@NotBlank String status) {}
+
+    public record SearchHitResponse(String kind, Long id, String title, String snippet, double score) {}
+
+    public record RecommendationResponse(String title, String query, String reason) {}
+
+    public record PublicPreparationRequest(@NotBlank String query) {}
 
     public record ErrorResponse(String error, String message, Instant timestamp) {}
 }

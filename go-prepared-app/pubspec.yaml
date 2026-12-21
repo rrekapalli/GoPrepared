@@ -20,6 +20,8 @@ dependencies:
   intl: ^0.20.2
   aad_oauth: ^1.0.1
   js: ^0.6.7
+  url_launcher: ^6.3.1
+  flutter_local_notifications: ^18.0.1
 
 dev_dependencies:
   flutter_test:

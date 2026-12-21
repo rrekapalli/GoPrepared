@@ -49,6 +49,30 @@
       }
     },
     {
+      "nodeType": "JOURNEY_TYPE",
+      "name": "Government",
+      "description": "Identity, visas, and civic processes",
+      "metadata": {
+        "category": "Government"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_TYPE",
+      "name": "Events",
+      "description": "Weddings, conferences, and gatherings",
+      "metadata": {
+        "category": "Events"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_TYPE",
+      "name": "Personal",
+      "description": "Life milestones and household transitions",
+      "metadata": {
+        "category": "Personal"
+      }
+    },
+    {
       "nodeType": "JOURNEY_SUBTYPE",
       "name": "Vacation",
       "description": "Leisure and holiday travel",
@@ -60,6 +84,14 @@
       "nodeType": "JOURNEY_SUBTYPE",
       "name": "Business Travel",
       "description": "Work-related trips and conferences",
+      "metadata": {
+        "category": "Travel"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Pilgrimage",
+      "description": "Sacred journeys and religious travel",
       "metadata": {
         "category": "Travel"
       }
@@ -118,6 +150,102 @@
       "description": "Industry credentials and licenses",
       "metadata": {
         "category": "Education"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Interview",
+      "description": "Hiring and review conversations",
+      "metadata": {
+        "category": "Career"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Job Search",
+      "description": "Role search and onboarding",
+      "metadata": {
+        "category": "Career"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Saving",
+      "description": "Cash reserves and debt plans",
+      "metadata": {
+        "category": "Finance"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Taxes",
+      "description": "Annual filing and deductions",
+      "metadata": {
+        "category": "Finance"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Investing",
+      "description": "Brokerage and retirement accounts",
+      "metadata": {
+        "category": "Finance"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Identity",
+      "description": "Passports and licenses",
+      "metadata": {
+        "category": "Government"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Visa",
+      "description": "Consular applications and interviews",
+      "metadata": {
+        "category": "Government"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Civic",
+      "description": "Registration, permits, and benefits",
+      "metadata": {
+        "category": "Government"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Celebration",
+      "description": "Weddings, festivals, and family events",
+      "metadata": {
+        "category": "Events"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Professional Event",
+      "description": "Conferences and launches",
+      "metadata": {
+        "category": "Events"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Life Milestone",
+      "description": "Moves and household firsts",
+      "metadata": {
+        "category": "Personal"
+      }
+    },
+    {
+      "nodeType": "JOURNEY_SUBTYPE",
+      "name": "Family",
+      "description": "New baby, pets, and caregiving",
+      "metadata": {
+        "category": "Personal"
       }
     },
     {
@@ -1677,10 +1805,548 @@
     },
     {
       "nodeType": "TOPIC",
-      "name": "Visa",
-      "description": "Entry visas, e-visas, and passport validity",
+      "name": "Job Interview",
+      "description": "Behavioral and technical interview preparation.",
       "metadata": {
-        "category": "Travel"
+        "category": "Career",
+        "overview": "Research the company, prepare STAR stories, and rehearse role-specific questions. Confirm interview format, time zone, and materials.",
+        "prepWeeks": 2,
+        "topics": [
+          "STAR stories",
+          "Company research",
+          "Questions to ask",
+          "Portfolio"
+        ],
+        "subtype": "Interview"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Resume Refresh",
+      "description": "ATS-friendly resume and LinkedIn alignment.",
+      "metadata": {
+        "category": "Career",
+        "overview": "Quantify recent wins, match keywords to target roles, and keep LinkedIn consistent with the resume.",
+        "prepWeeks": 1,
+        "topics": [
+          "ATS keywords",
+          "Impact bullets",
+          "LinkedIn headline",
+          "References"
+        ],
+        "subtype": "Job Search"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "First Day Onboarding",
+      "description": "Starting a new role with documents and setup ready.",
+      "metadata": {
+        "category": "Career",
+        "overview": "Collect ID, tax forms, and equipment requests. Review the first-week calendar and manager expectations.",
+        "prepWeeks": 1,
+        "topics": [
+          "I-9 documents",
+          "Benefits enrollment",
+          "Laptop setup",
+          "Team intros"
+        ],
+        "subtype": "Job Search"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Performance Review",
+      "description": "Annual or mid-year review preparation.",
+      "metadata": {
+        "category": "Career",
+        "overview": "Collect accomplishments, feedback, and goals. Prepare a concise self-review and compensation talking points.",
+        "prepWeeks": 2,
+        "topics": [
+          "Win log",
+          "Peer feedback",
+          "Goals",
+          "Compensation"
+        ],
+        "subtype": "Interview"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Career Switch",
+      "description": "Moving into a new field or function.",
+      "metadata": {
+        "category": "Career",
+        "overview": "Map transferable skills, close skill gaps, and line up informational interviews before applying.",
+        "prepWeeks": 8,
+        "topics": [
+          "Skill map",
+          "Portfolio project",
+          "Informational interviews",
+          "Target roles"
+        ],
+        "subtype": "Job Search"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Conference Talk",
+      "description": "Preparing a professional conference presentation.",
+      "metadata": {
+        "category": "Career",
+        "overview": "Lock the abstract, rehearse timing, and pack adapters plus a backup deck offline.",
+        "prepWeeks": 4,
+        "topics": [
+          "Abstract",
+          "Slide timing",
+          "Demo backup",
+          "Speaker checklist"
+        ],
+        "subtype": "Interview"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Emergency Fund",
+      "description": "3\u20136 months expenses in liquid savings.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "Calculate monthly burn, pick a high-yield account, and automate transfers until the target is reached.",
+        "prepWeeks": 4,
+        "topics": [
+          "Monthly burn",
+          "HYSA",
+          "Auto-transfer",
+          "Target amount"
+        ],
+        "subtype": "Saving"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Tax Filing",
+      "description": "Annual income tax preparation and deductions.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "Gather W-2/1099s, receipts, and prior-year return. Confirm filing deadline and e-file PIN.",
+        "prepWeeks": 3,
+        "topics": [
+          "Income forms",
+          "Deductions",
+          "Filing deadline",
+          "Direct deposit"
+        ],
+        "subtype": "Taxes"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Home Purchase",
+      "description": "Mortgage pre-approval and closing preparation.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "Check credit, save closing costs, and collect pay stubs before touring homes.",
+        "prepWeeks": 12,
+        "topics": [
+          "Credit report",
+          "Pre-approval",
+          "Closing costs",
+          "Inspection"
+        ],
+        "subtype": "Saving"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Retirement Catch-up",
+      "description": "Increasing retirement contributions and allocation review.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "Confirm employer match, contribution limits, and target-date vs custom allocation.",
+        "prepWeeks": 2,
+        "topics": [
+          "Employer match",
+          "Contribution limit",
+          "Allocation",
+          "Beneficiaries"
+        ],
+        "subtype": "Investing"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Debt Payoff Plan",
+      "description": "Structured plan to reduce high-interest debt.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "List balances and APRs, pick avalanche or snowball, and automate minimums plus extra principal.",
+        "prepWeeks": 2,
+        "topics": [
+          "Balance list",
+          "APR order",
+          "Autopay",
+          "Emergency buffer"
+        ],
+        "subtype": "Saving"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "First Investment Account",
+      "description": "Opening a brokerage or retirement account.",
+      "metadata": {
+        "category": "Finance",
+        "overview": "Choose account type, fund an emergency reserve first, and start with a diversified low-cost fund.",
+        "prepWeeks": 2,
+        "topics": [
+          "Account type",
+          "KYC documents",
+          "Index funds",
+          "Contribution schedule"
+        ],
+        "subtype": "Investing"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Passport Renewal",
+      "description": "Renewing a passport before international travel.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Check photo rules, processing times, and name-match with tickets. Expedite only if travel is inside the window.",
+        "prepWeeks": 8,
+        "topics": [
+          "Photo specs",
+          "Processing time",
+          "Name match",
+          "Old passport"
+        ],
+        "subtype": "Identity"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Visa Interview",
+      "description": "Consular interview for a travel or work visa.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Complete DS-160 or local equivalent, book biometrics, and organize financial and itinerary documents.",
+        "prepWeeks": 6,
+        "topics": [
+          "Application form",
+          "Appointment",
+          "Supporting docs",
+          "Interview answers"
+        ],
+        "subtype": "Visa"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Voter Registration",
+      "description": "Registering or updating voter details.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Confirm eligibility, ID requirements, and registration deadline for the next election.",
+        "prepWeeks": 2,
+        "topics": [
+          "Eligibility",
+          "ID",
+          "Deadline",
+          "Polling place"
+        ],
+        "subtype": "Civic"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Driver License Renewal",
+      "description": "Renewing a driving license with the local agency.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Book a slot, gather proof of address, and complete vision or knowledge tests if required.",
+        "prepWeeks": 2,
+        "topics": [
+          "Appointment",
+          "Proof of address",
+          "Vision test",
+          "Fees"
+        ],
+        "subtype": "Identity"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Business License",
+      "description": "Registering a small business with local authorities.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Choose entity type, reserve the name, and file local permits before opening.",
+        "prepWeeks": 4,
+        "topics": [
+          "Entity type",
+          "Name search",
+          "EIN/tax ID",
+          "Local permits"
+        ],
+        "subtype": "Civic"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Social Benefit Application",
+      "description": "Applying for a government benefit or subsidy.",
+      "metadata": {
+        "category": "Government",
+        "overview": "Confirm eligibility, collect income proofs, and track the case number after submission.",
+        "prepWeeks": 3,
+        "topics": [
+          "Eligibility",
+          "Income proofs",
+          "Application portal",
+          "Follow-up"
+        ],
+        "subtype": "Civic"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Wedding Day",
+      "description": "Personal wedding logistics and guest readiness.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Confirm vendors, attire, timeline, and emergency kit. Share the day-of schedule with the wedding party.",
+        "prepWeeks": 8,
+        "topics": [
+          "Vendor confirmations",
+          "Attire",
+          "Timeline",
+          "Emergency kit"
+        ],
+        "subtype": "Celebration"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Conference Attendance",
+      "description": "Attending a multi-day professional conference.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Register, book travel, plan sessions, and prepare business cards or a digital badge.",
+        "prepWeeks": 3,
+        "topics": [
+          "Registration",
+          "Travel",
+          "Session plan",
+          "Networking"
+        ],
+        "subtype": "Professional Event"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Music Festival",
+      "description": "Multi-day outdoor festival preparation.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Check bag policy, weather, hydration, and camping or hotel logistics.",
+        "prepWeeks": 2,
+        "topics": [
+          "Bag policy",
+          "Weather layers",
+          "Hydration",
+          "Meetup plan"
+        ],
+        "subtype": "Celebration"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Graduation Ceremony",
+      "description": "Commencement day preparation for graduates and families.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Confirm cap-and-gown pickup, guest tickets, and photo timing.",
+        "prepWeeks": 2,
+        "topics": [
+          "Regalia",
+          "Guest tickets",
+          "Arrival time",
+          "Photos"
+        ],
+        "subtype": "Celebration"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Product Launch Event",
+      "description": "Hosting or attending a product launch.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Lock the run-of-show, AV checks, demo backups, and guest list.",
+        "prepWeeks": 4,
+        "topics": [
+          "Run of show",
+          "AV check",
+          "Demo backup",
+          "Guest list"
+        ],
+        "subtype": "Professional Event"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Family Reunion",
+      "description": "Planning a multi-household family gathering.",
+      "metadata": {
+        "category": "Events",
+        "overview": "Pick dates, lodging, dietary needs, and a shared itinerary.",
+        "prepWeeks": 6,
+        "topics": [
+          "Dates",
+          "Lodging",
+          "Dietary needs",
+          "Shared itinerary"
+        ],
+        "subtype": "Celebration"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Moving House",
+      "description": "Relocating home with utilities and packing.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Book movers, transfer utilities, and pack an essentials box for the first night.",
+        "prepWeeks": 4,
+        "topics": [
+          "Movers",
+          "Utilities",
+          "Change of address",
+          "Essentials box"
+        ],
+        "subtype": "Life Milestone"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "New Baby",
+      "description": "Preparing home and documents for a newborn.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Install the car seat, stock newborn supplies, and confirm pediatrician and leave paperwork.",
+        "prepWeeks": 6,
+        "topics": [
+          "Car seat",
+          "Pediatrician",
+          "Leave paperwork",
+          "Night supplies"
+        ],
+        "subtype": "Family"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Pet Adoption",
+      "description": "Bringing a new pet home.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Pet-proof rooms, book a vet visit, and stock food, crate, and ID tags.",
+        "prepWeeks": 2,
+        "topics": [
+          "Vet visit",
+          "Pet-proofing",
+          "Food transition",
+          "ID tag"
+        ],
+        "subtype": "Family"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Digital Detox Retreat",
+      "description": "Preparing for time offline.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Set auto-replies, download offline maps, and tell key contacts how to reach you.",
+        "prepWeeks": 1,
+        "topics": [
+          "Auto-reply",
+          "Offline maps",
+          "Emergency contact",
+          "Packing list"
+        ],
+        "subtype": "Life Milestone"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "First Apartment",
+      "description": "Moving into a first independent rental.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Budget deposit and utilities, inspect the unit, and set up renter insurance.",
+        "prepWeeks": 3,
+        "topics": [
+          "Lease review",
+          "Deposit",
+          "Utilities",
+          "Renter insurance"
+        ],
+        "subtype": "Life Milestone"
+      }
+    },
+    {
+      "nodeType": "TOPIC",
+      "name": "Caregiving Start",
+      "description": "Beginning care for a family member.",
+      "metadata": {
+        "category": "Personal",
+        "overview": "Collect medical contacts, medication lists, and a weekly support schedule.",
+        "prepWeeks": 2,
+        "topics": [
+          "Medication list",
+          "Doctor contacts",
+          "Support rota",
+          "Legal documents"
+        ],
+        "subtype": "Family"
+      }
+    },
+    {
+      "nodeType": "LOCATION",
+      "name": "Varanasi",
+      "description": "Sacred Ganges city pilgrimage.",
+      "metadata": {
+        "category": "Travel",
+        "country": "India",
+        "overview": "Plan ghat visits at dawn, dress modestly, and keep valuables secure in crowded lanes.",
+        "bestSeason": "Oct\u2013Mar",
+        "prepDays": 14,
+        "topics": [
+          "Ghat etiquette",
+          "Modest dress",
+          "River safety",
+          "Local guide"
+        ]
+      }
+    },
+    {
+      "nodeType": "LOCATION",
+      "name": "Makkah",
+      "description": "Umrah or Hajj pilgrimage preparation.",
+      "metadata": {
+        "category": "Travel",
+        "country": "Saudi Arabia",
+        "overview": "Confirm visa and vaccination rules, pack ihram, and learn ritual sequence before travel.",
+        "bestSeason": "Year-round except Hajj peak",
+        "prepDays": 30,
+        "topics": [
+          "Visa",
+          "Vaccinations",
+          "Ihram",
+          "Ritual sequence"
+        ]
       }
     },
     {
@@ -1689,38 +2355,6 @@
       "description": "Medical evacuation and trip cancellation cover",
       "metadata": {
         "category": "Travel"
-      }
-    },
-    {
-      "nodeType": "TOPIC",
-      "name": "Emergency Fund",
-      "description": "3\u20136 months expenses in liquid savings",
-      "metadata": {
-        "category": "Finance"
-      }
-    },
-    {
-      "nodeType": "TOPIC",
-      "name": "Tax Filing",
-      "description": "Annual income tax preparation and deductions",
-      "metadata": {
-        "category": "Finance"
-      }
-    },
-    {
-      "nodeType": "TOPIC",
-      "name": "Job Interview",
-      "description": "Behavioral and technical interview preparation",
-      "metadata": {
-        "category": "Career"
-      }
-    },
-    {
-      "nodeType": "TOPIC",
-      "name": "Resume Refresh",
-      "description": "ATS-friendly resume and LinkedIn alignment",
-      "metadata": {
-        "category": "Career"
       }
     }
   ],
@@ -1735,6 +2369,13 @@
     {
       "sourceName": "Travel",
       "targetName": "Business Travel",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Travel",
+      "targetName": "Pilgrimage",
       "relationshipType": "HAS_SUBTYPE",
       "sourceType": "JOURNEY_TYPE",
       "targetType": "JOURNEY_SUBTYPE"
@@ -1784,6 +2425,90 @@
     {
       "sourceName": "Education",
       "targetName": "Certification",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Career",
+      "targetName": "Interview",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Career",
+      "targetName": "Job Search",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Finance",
+      "targetName": "Saving",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Finance",
+      "targetName": "Taxes",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Finance",
+      "targetName": "Investing",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Government",
+      "targetName": "Identity",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Government",
+      "targetName": "Visa",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Government",
+      "targetName": "Civic",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Events",
+      "targetName": "Celebration",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Events",
+      "targetName": "Professional Event",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Personal",
+      "targetName": "Life Milestone",
+      "relationshipType": "HAS_SUBTYPE",
+      "sourceType": "JOURNEY_TYPE",
+      "targetType": "JOURNEY_SUBTYPE"
+    },
+    {
+      "sourceName": "Personal",
+      "targetName": "Family",
       "relationshipType": "HAS_SUBTYPE",
       "sourceType": "JOURNEY_TYPE",
       "targetType": "JOURNEY_SUBTYPE"
@@ -2524,43 +3249,232 @@
       "targetType": "TOPIC"
     },
     {
-      "sourceName": "Travel",
-      "targetName": "Visa",
+      "sourceName": "Interview",
+      "targetName": "Job Interview",
       "relationshipType": "REQUIRES",
-      "sourceType": "JOURNEY_TYPE",
+      "sourceType": "JOURNEY_SUBTYPE",
       "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Job Search",
+      "targetName": "Resume Refresh",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Job Search",
+      "targetName": "First Day Onboarding",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Interview",
+      "targetName": "Performance Review",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Job Search",
+      "targetName": "Career Switch",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Interview",
+      "targetName": "Conference Talk",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Saving",
+      "targetName": "Emergency Fund",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Taxes",
+      "targetName": "Tax Filing",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Saving",
+      "targetName": "Home Purchase",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Investing",
+      "targetName": "Retirement Catch-up",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Saving",
+      "targetName": "Debt Payoff Plan",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Investing",
+      "targetName": "First Investment Account",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Identity",
+      "targetName": "Passport Renewal",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Visa",
+      "targetName": "Visa Interview",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Civic",
+      "targetName": "Voter Registration",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Identity",
+      "targetName": "Driver License Renewal",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Civic",
+      "targetName": "Business License",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Civic",
+      "targetName": "Social Benefit Application",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Celebration",
+      "targetName": "Wedding Day",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Professional Event",
+      "targetName": "Conference Attendance",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Celebration",
+      "targetName": "Music Festival",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Celebration",
+      "targetName": "Graduation Ceremony",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Professional Event",
+      "targetName": "Product Launch Event",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Celebration",
+      "targetName": "Family Reunion",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Life Milestone",
+      "targetName": "Moving House",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Family",
+      "targetName": "New Baby",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Family",
+      "targetName": "Pet Adoption",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Life Milestone",
+      "targetName": "Digital Detox Retreat",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Life Milestone",
+      "targetName": "First Apartment",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Family",
+      "targetName": "Caregiving Start",
+      "relationshipType": "REQUIRES",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "TOPIC"
+    },
+    {
+      "sourceName": "Pilgrimage",
+      "targetName": "Varanasi",
+      "relationshipType": "LOCATED_IN",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "LOCATION"
+    },
+    {
+      "sourceName": "Pilgrimage",
+      "targetName": "Makkah",
+      "relationshipType": "LOCATED_IN",
+      "sourceType": "JOURNEY_SUBTYPE",
+      "targetType": "LOCATION"
     },
     {
       "sourceName": "Travel",
       "targetName": "Travel Insurance",
-      "relationshipType": "REQUIRES",
-      "sourceType": "JOURNEY_TYPE",
-      "targetType": "TOPIC"
-    },
-    {
-      "sourceName": "Finance",
-      "targetName": "Emergency Fund",
-      "relationshipType": "REQUIRES",
-      "sourceType": "JOURNEY_TYPE",
-      "targetType": "TOPIC"
-    },
-    {
-      "sourceName": "Finance",
-      "targetName": "Tax Filing",
-      "relationshipType": "REQUIRES",
-      "sourceType": "JOURNEY_TYPE",
-      "targetType": "TOPIC"
-    },
-    {
-      "sourceName": "Career",
-      "targetName": "Job Interview",
-      "relationshipType": "REQUIRES",
-      "sourceType": "JOURNEY_TYPE",
-      "targetType": "TOPIC"
-    },
-    {
-      "sourceName": "Career",
-      "targetName": "Resume Refresh",
       "relationshipType": "REQUIRES",
       "sourceType": "JOURNEY_TYPE",
       "targetType": "TOPIC"

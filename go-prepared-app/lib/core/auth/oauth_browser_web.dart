@@ -25,7 +25,7 @@ void clearOAuthBrowserUrl(String path) {
 
 bool get hasOAuthCallbackInBrowserUrl {
   final search = html.window.location.search ?? '';
-  final hash = html.window.location.hash ?? '';
+  final hash = html.window.location.hash;
   if (_hasOAuthParams(search) || _hasOAuthParams(hash)) {
     return true;
   }

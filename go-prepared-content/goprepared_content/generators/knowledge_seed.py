@@ -3,8 +3,15 @@
 from __future__ import annotations
 
 from goprepared_content.data.knowledge_catalog import (
+    BUSINESS_TRAVEL_TEMPLATES,
+    CAREER_TOPICS,
     EDUCATION_TOPICS,
+    EVENTS_TOPICS,
+    FINANCE_TOPICS,
+    GOVERNMENT_TOPICS,
     HEALTH_TOPICS,
+    PERSONAL_TOPICS,
+    PILGRIMAGE_TEMPLATES,
     SPORTS_ACTIVITIES,
     TRAVEL_DESTINATIONS,
 )
@@ -42,6 +49,9 @@ def generate_knowledge() -> dict:
         ("Education", "Exams, certifications, and academic milestones"),
         ("Career", "Professional transitions and licensing"),
         ("Finance", "Personal finance and investing preparation"),
+        ("Government", "Identity, visas, and civic processes"),
+        ("Events", "Weddings, conferences, and gatherings"),
+        ("Personal", "Life milestones and household transitions"),
     ]
     for name, desc in type_defs:
         nodes.append(_node(NodeType.JOURNEY_TYPE, name, desc, category=name))
@@ -50,6 +60,7 @@ def generate_knowledge() -> dict:
     subtypes = [
         ("Travel", "Vacation", "Leisure and holiday travel"),
         ("Travel", "Business Travel", "Work-related trips and conferences"),
+        ("Travel", "Pilgrimage", "Sacred journeys and religious travel"),
         ("Sports", "Marathon", "Long-distance running events"),
         ("Sports", "10K Run", "Short road races and fun runs"),
         ("Health", "Medical Procedure", "Outpatient and inpatient procedures"),
@@ -57,6 +68,18 @@ def generate_knowledge() -> dict:
         ("Health", "Diagnostic Test", "Imaging and screening exams"),
         ("Education", "Exam", "Standardized and professional exams"),
         ("Education", "Certification", "Industry credentials and licenses"),
+        ("Career", "Interview", "Hiring and review conversations"),
+        ("Career", "Job Search", "Role search and onboarding"),
+        ("Finance", "Saving", "Cash reserves and debt plans"),
+        ("Finance", "Taxes", "Annual filing and deductions"),
+        ("Finance", "Investing", "Brokerage and retirement accounts"),
+        ("Government", "Identity", "Passports and licenses"),
+        ("Government", "Visa", "Consular applications and interviews"),
+        ("Government", "Civic", "Registration, permits, and benefits"),
+        ("Events", "Celebration", "Weddings, festivals, and family events"),
+        ("Events", "Professional Event", "Conferences and launches"),
+        ("Personal", "Life Milestone", "Moves and household firsts"),
+        ("Personal", "Family", "New baby, pets, and caregiving"),
     ]
     for parent, name, desc in subtypes:
         nodes.append(_node(NodeType.JOURNEY_SUBTYPE, name, desc, category=parent))
@@ -184,8 +207,71 @@ def generate_knowledge() -> dict:
         ("Finance", "Tax Filing", "Annual income tax preparation and deductions"),
         ("Career", "Job Interview", "Behavioral and technical interview preparation"),
         ("Career", "Resume Refresh", "ATS-friendly resume and LinkedIn alignment"),
+        ("Government", "Passport Renewal", "Passport validity and renewal timing"),
+        ("Events", "Wedding Day", "Ceremony logistics and guest readiness"),
+        ("Personal", "Moving House", "Relocation packing and utilities"),
     ]
+
+    extra_topics = (
+        [("Career", t) for t in CAREER_TOPICS]
+        + [("Finance", t) for t in FINANCE_TOPICS]
+        + [("Government", t) for t in GOVERNMENT_TOPICS]
+        + [("Events", t) for t in EVENTS_TOPICS]
+        + [("Personal", t) for t in PERSONAL_TOPICS]
+    )
+    for category, topic in extra_topics:
+        if any(n.name == topic["name"] for n in nodes):
+            continue
+        nodes.append(
+            _node(
+                NodeType.TOPIC,
+                topic["name"],
+                topic["description"],
+                category=category,
+                overview=topic["overview"],
+                prepWeeks=topic.get("prepWeeks", 2),
+                topics=topic["topics"],
+                subtype=topic["subtype"],
+            )
+        )
+        edges.append(
+            KnowledgeEdge(
+                sourceName=topic["subtype"],
+                targetName=topic["name"],
+                relationshipType=RelationshipType.REQUIRES,
+                sourceType=NodeType.JOURNEY_SUBTYPE,
+                targetType=NodeType.TOPIC,
+            )
+        )
+
+    for dest in PILGRIMAGE_TEMPLATES:
+        if any(n.name == dest["name"] for n in nodes):
+            continue
+        nodes.append(
+            _node(
+                NodeType.LOCATION,
+                dest["name"],
+                dest.get("description", dest["overview"]),
+                category="Travel",
+                country=dest["country"],
+                overview=dest["overview"],
+                bestSeason=dest["bestSeason"],
+                prepDays=dest["prepDays"],
+                topics=dest["topics"],
+            )
+        )
+        edges.append(
+            KnowledgeEdge(
+                sourceName="Pilgrimage",
+                targetName=dest["name"],
+                relationshipType=RelationshipType.LOCATED_IN,
+                sourceType=NodeType.JOURNEY_SUBTYPE,
+                targetType=NodeType.LOCATION,
+            )
+        )
     for parent, name, desc in cross_topics:
+        if any(n.name == name for n in nodes):
+            continue
         nodes.append(_node(NodeType.TOPIC, name, desc, category=parent))
         edges.append(
             KnowledgeEdge(
@@ -198,8 +284,8 @@ def generate_knowledge() -> dict:
         )
 
     return {
-        "nodes": [n.model_dump() for n in nodes],
-        "edges": [e.model_dump() for e in edges],
+        "nodes": [n.model_dump(mode="json") for n in nodes],
+        "edges": [e.model_dump(mode="json") for e in edges],
     }
 
 
@@ -333,10 +419,16 @@ def _sports_template(sport: dict) -> dict:
             displayOrder=3,
         ),
     ]
+    checklist = [
+        ChecklistItem(title="Confirm registration and bib pickup", category="Logistics", displayOrder=0),
+        ChecklistItem(title="Pack race kit and nutrition", category="Gear", displayOrder=1),
+        ChecklistItem(title="Plan warm-up and pacing", category="Training", displayOrder=2),
+    ]
     return {
         "templateKey": key,
         "classification": classification.model_dump(),
         "cards": [c.model_dump(exclude_none=True) for c in cards],
+        "checklist": [c.model_dump() for c in checklist],
     }
 
 
@@ -380,10 +472,16 @@ def _health_template(topic: dict) -> dict:
             displayOrder=2,
         ),
     ]
+    checklist = [
+        ChecklistItem(title="Confirm fasting and medication instructions", category="Health", displayOrder=0),
+        ChecklistItem(title="Arrange a ride home", category="Logistics", displayOrder=1),
+        ChecklistItem(title="Pack ID, insurance, and medication list", category="Documents", displayOrder=2),
+    ]
     return {
         "templateKey": key,
         "classification": classification.model_dump(),
         "cards": [c.model_dump(exclude_none=True) for c in cards],
+        "checklist": [c.model_dump() for c in checklist],
     }
 
 
@@ -427,19 +525,134 @@ def _education_template(topic: dict) -> dict:
             displayOrder=2,
         ),
     ]
+    checklist = [
+        ChecklistItem(title="Build a weekly study schedule", category="Planning", displayOrder=0),
+        ChecklistItem(title="Collect official practice materials", category="Resources", displayOrder=1),
+        ChecklistItem(title="Confirm test-day ID and arrival time", category="Logistics", displayOrder=2),
+    ]
     return {
         "templateKey": key,
         "classification": classification.model_dump(),
         "cards": [c.model_dump(exclude_none=True) for c in cards],
+        "checklist": [c.model_dump() for c in checklist],
     }
+
+
+def _generic_template(prefix: str, journey_type: str, topic: dict) -> dict:
+    name = topic["name"]
+    key = f"{prefix}-{_slug(name)}"
+    classification = JourneyClassification(
+        journeyType=journey_type,
+        journeySubtype=topic["subtype"],
+        activity=name,
+        location=topic.get("location", ""),
+        title=f"Preparing for {name}",
+        confidence=0.9,
+    )
+    cards = [
+        PreparationCard(
+            title="Overview",
+            summary=topic["overview"][:140] + ("..." if len(topic["overview"]) > 140 else ""),
+            category=journey_type,
+            icon="info",
+            displayOrder=0,
+            detail=CardDetail(
+                sections=[
+                    CardSection(title="Overview", body=topic["overview"]),
+                    CardSection(title="Focus areas", body=", ".join(topic["topics"])),
+                ]
+            ),
+        ),
+        PreparationCard(
+            title="Preparation Checklist",
+            summary=f"Documents, timing, and essentials for {name}.",
+            category="Checklist",
+            icon="checklist",
+            displayOrder=1,
+        ),
+        PreparationCard(
+            title="Risks & Contingencies",
+            summary="What can go wrong and how to recover.",
+            category="Safety",
+            icon="safety",
+            displayOrder=2,
+        ),
+    ]
+    checklist = [
+        ChecklistItem(title=f"Review requirements for {name}", category="Planning", displayOrder=0),
+        ChecklistItem(title="Gather documents and confirmations", category="Documents", displayOrder=1),
+        ChecklistItem(title="Set reminders for key deadlines", category="Logistics", displayOrder=2),
+    ]
+    return {
+        "templateKey": key,
+        "classification": classification.model_dump(),
+        "cards": [c.model_dump(exclude_none=True) for c in cards],
+        "checklist": [c.model_dump() for c in checklist],
+    }
+
+
+def _business_travel_template(dest: dict) -> dict:
+    name = dest["name"]
+    key = f"travel-business-{_slug(name)}"
+    classification = JourneyClassification(
+        journeyType="Travel",
+        journeySubtype="Business Travel",
+        activity="Business Travel",
+        location=name,
+        title=f"Business trip to {name}",
+        confidence=0.9,
+    )
+    cards = [
+        PreparationCard(
+            title="Trip Brief",
+            summary=dest["overview"],
+            category="Travel Info",
+            icon="info",
+            displayOrder=0,
+            detail=CardDetail(sections=[CardSection(title="Overview", body=dest["overview"])]),
+        ),
+        PreparationCard(
+            title="Meetings & Expenses",
+            summary="Agenda, receipts, and client etiquette.",
+            category="Documents",
+            icon="document",
+            displayOrder=1,
+        ),
+    ]
+    checklist = [
+        ChecklistItem(title="Confirm meetings and calendar holds", category="Planning", displayOrder=0),
+        ChecklistItem(title="Pack adapters and expense receipts folder", category="Packing", displayOrder=1),
+    ]
+    return {
+        "templateKey": key,
+        "classification": classification.model_dump(),
+        "cards": [c.model_dump(exclude_none=True) for c in cards],
+        "checklist": [c.model_dump() for c in checklist],
+    }
+
+
+def _pilgrimage_template(dest: dict) -> dict:
+    base = _travel_template({**dest, "description": dest.get("description", dest["overview"])})
+    base["templateKey"] = f"travel-pilgrimage-{_slug(dest['name'])}"
+    base["classification"]["journeySubtype"] = "Pilgrimage"
+    base["classification"]["activity"] = "Pilgrimage"
+    base["classification"]["title"] = f"Pilgrimage to {dest['name']}"
+    return base
 
 
 def generate_all_templates() -> list[dict]:
     templates = []
     templates.extend(_travel_template(d) for d in TRAVEL_DESTINATIONS)
+    templates.extend(_business_travel_template(d) for d in BUSINESS_TRAVEL_TEMPLATES)
+    templates.extend(_pilgrimage_template(d) for d in PILGRIMAGE_TEMPLATES)
     templates.extend(_sports_template(s) for s in SPORTS_ACTIVITIES)
     templates.extend(_health_template(h) for h in HEALTH_TOPICS)
     templates.extend(_education_template(e) for e in EDUCATION_TOPICS)
+    templates.extend(_generic_template("career", "Career", t) for t in CAREER_TOPICS)
+    templates.extend(_generic_template("finance", "Finance", t) for t in FINANCE_TOPICS)
+    templates.extend(_generic_template("government", "Government", t) for t in GOVERNMENT_TOPICS)
+    templates.extend(_generic_template("events", "Events", t) for t in EVENTS_TOPICS)
+    templates.extend(_generic_template("personal", "Personal", t) for t in PERSONAL_TOPICS)
     return templates
 
 
@@ -449,8 +662,11 @@ def generate_categories() -> list[dict]:
         {"name": "Sports", "icon": "soccer", "journeyCount": len(SPORTS_ACTIVITIES) * 35},
         {"name": "Education", "icon": "graduation", "journeyCount": len(EDUCATION_TOPICS) * 30},
         {"name": "Health", "icon": "heart", "journeyCount": len(HEALTH_TOPICS) * 28},
-        {"name": "Career", "icon": "briefcase", "journeyCount": 42},
-        {"name": "Finance", "icon": "bank", "journeyCount": 38},
+        {"name": "Career", "icon": "briefcase", "journeyCount": len(CAREER_TOPICS) * 20},
+        {"name": "Finance", "icon": "bank", "journeyCount": len(FINANCE_TOPICS) * 18},
+        {"name": "Government", "icon": "account_balance", "journeyCount": len(GOVERNMENT_TOPICS) * 16},
+        {"name": "Events", "icon": "event", "journeyCount": len(EVENTS_TOPICS) * 16},
+        {"name": "Personal", "icon": "person", "journeyCount": len(PERSONAL_TOPICS) * 16},
     ]
 
 

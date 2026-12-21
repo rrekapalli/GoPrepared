@@ -108,10 +108,33 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
           journeyContext: i.journeyContext,
           severity: i.severity,
           votes: votes,
+          confirmationCount: i.confirmationCount,
         ) : i).toList();
       });
     } catch (_) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sign in to vote')));
+    }
+  }
+
+  Future<void> _confirm(int id) async {
+    try {
+      await ref.read(sessionProvider.future);
+      final count = await ref.read(knowledgeRepositoryProvider).confirmInsight(id);
+      if (!mounted) return;
+      setState(() {
+        _insights = _insights.map((i) => i.id == id ? CommunityInsightModel(
+          id: i.id,
+          insightType: i.insightType,
+          title: i.title,
+          content: i.content,
+          journeyContext: i.journeyContext,
+          severity: i.severity,
+          votes: i.votes,
+          confirmationCount: count,
+        ) : i).toList();
+      });
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sign in to confirm')));
     }
   }
 
@@ -225,7 +248,9 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
                       textAlign: TextAlign.center,
                     ),
                   ),
-                ..._insights.map((i) => _InsightCard(insight: i, onVote: _vote)),
+                ..._section('Top Tips', _insights.where((i) => i.insightType == 'TIP').toList()),
+                ..._section('Top Warnings', _insights.where((i) => i.insightType == 'WARNING').toList()),
+                ..._section('Recent Experiences', _insights.where((i) => i.insightType == 'EXPERIENCE' || i.insightType == 'UPDATE').toList()),
               ],
             ),
           );
@@ -258,12 +283,30 @@ class _CommunityScreenState extends ConsumerState<CommunityScreen> {
       body: body,
     );
   }
+
+  List<Widget> _section(String title, List<CommunityInsightModel> items) {
+    if (items.isEmpty) return const [];
+    return [
+      Padding(
+        padding: const EdgeInsets.only(top: 8, bottom: 8),
+        child: Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+      ),
+      ...items.map((i) => _InsightCard(insight: i, onVote: _vote, onConfirm: _confirm, journeyScoped: _scopedToJourney)),
+    ];
+  }
 }
 
 class _InsightCard extends StatelessWidget {
-  const _InsightCard({required this.insight, required this.onVote});
+  const _InsightCard({
+    required this.insight,
+    required this.onVote,
+    required this.onConfirm,
+    this.journeyScoped = false,
+  });
   final CommunityInsightModel insight;
   final void Function(int id, bool helpful) onVote;
+  final void Function(int id) onConfirm;
+  final bool journeyScoped;
 
   @override
   Widget build(BuildContext context) {
@@ -292,6 +335,15 @@ class _InsightCard extends StatelessWidget {
             Text(insight.title, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
             const SizedBox(height: 8),
             Text(insight.content),
+            if (insight.confirmationCount > 0) ...[
+              const SizedBox(height: 8),
+              Text(
+                journeyScoped
+                    ? 'Confirmed by ${insight.confirmationCount} participants'
+                    : 'Verified by ${insight.confirmationCount} travelers',
+                style: TextStyle(color: Colors.green.shade700, fontSize: 12, fontWeight: FontWeight.w600),
+              ),
+            ],
             const SizedBox(height: 12),
             Row(
               children: [
@@ -299,6 +351,7 @@ class _InsightCard extends StatelessWidget {
                 const SizedBox(width: 4),
                 Text('${insight.votes}', style: TextStyle(color: Colors.grey.shade700)),
                 const Spacer(),
+                TextButton(onPressed: () => onConfirm(insight.id), child: const Text('Confirm')),
                 TextButton(onPressed: () => onVote(insight.id, true), child: const Text('Helpful')),
                 TextButton(onPressed: () => onVote(insight.id, false), child: const Text('Not really')),
               ],

@@ -34,6 +34,7 @@ public class ContentImportConfig {
     private final CommunityInsightRepository communityInsightRepository;
     private final ObjectMapper objectMapper;
     private final GoPreparedContentProperties contentProperties;
+    private final com.goprepared.api.service.SearchService searchService;
 
     @Bean
     CommandLineRunner importStaticContent() {
@@ -50,6 +51,11 @@ public class ContentImportConfig {
             int templates = importJourneyTemplates(output.resolve("journey-templates"));
             int nodes = importKnowledge(output.resolve("knowledge/graph.json"));
             int community = importCommunityIfEmpty(output.resolve("community/featured.json"));
+            try {
+                searchService.indexTemplatesAndNodes();
+            } catch (Exception e) {
+                log.warn("Embedding index skipped: {}", e.getMessage());
+            }
             log.info(
                     "Content sync complete: {} templates upserted, {} knowledge nodes upserted, {} community insights",
                     templates,
@@ -205,24 +211,36 @@ public class ContentImportConfig {
     }
 
     private int importCommunityIfEmpty(Path file) {
-        if (!Files.exists(file) || communityInsightRepository.count() > 0) {
+        if (!Files.exists(file)) {
             return 0;
         }
         try {
             List<Map<String, Object>> items = objectMapper.readValue(file.toFile(), new TypeReference<>() {});
+            int count = 0;
             for (Map<String, Object> item : items) {
-                communityInsightRepository.save(CommunityInsightEntity.builder()
-                        .insightType((String) item.get("insightType"))
-                        .title((String) item.get("title"))
-                        .content((String) item.get("content"))
-                        .journeyContext((String) item.get("journeyContext"))
-                        .severity(item.get("severity") != null ? item.get("severity").toString() : null)
-                        .votes(126)
-                        .status("ACTIVE")
-                        .createdAt(Instant.now())
-                        .build());
+                String title = (String) item.get("title");
+                if (title == null || title.isBlank()) {
+                    continue;
+                }
+                CommunityInsightEntity entity = communityInsightRepository
+                        .findFirstByTitle(title)
+                        .orElseGet(() -> CommunityInsightEntity.builder()
+                                .title(title)
+                                .votes(126)
+                                .status("ACTIVE")
+                                .createdAt(Instant.now())
+                                .build());
+                entity.setInsightType((String) item.get("insightType"));
+                entity.setContent((String) item.get("content"));
+                entity.setJourneyContext((String) item.get("journeyContext"));
+                entity.setSeverity(item.get("severity") != null ? item.get("severity").toString() : null);
+                if (entity.getStatus() == null) {
+                    entity.setStatus("ACTIVE");
+                }
+                communityInsightRepository.save(entity);
+                count++;
             }
-            return items.size();
+            return count;
         } catch (Exception e) {
             log.error("Failed to import community insights from {}", file, e);
             return 0;

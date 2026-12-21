@@ -1,6 +1,6 @@
 # Latent Client Surfaces
 
-**Status:** Partial
+**Status:** Live
 
 The Flutter data layer includes REST clients that are not part of the current product UI and have no matching controllers in `go-prepared-api`. They are recorded here so the feature map stays complete.
 

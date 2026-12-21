@@ -17,6 +17,7 @@ class PreparationDeckStack extends StatelessWidget {
     required this.onOpenCard,
     this.location,
     this.compact = false,
+    this.onToggleSave,
   });
 
   final String journeyTitle;
@@ -26,6 +27,7 @@ class PreparationDeckStack extends StatelessWidget {
   final ValueChanged<CardModel> onOpenCard;
   final String? location;
   final bool compact;
+  final ValueChanged<CardModel>? onToggleSave;
 
   static const _layerStep = 28.0;
   static const _maxPeekLayers = 3;
@@ -127,6 +129,7 @@ class PreparationDeckStack extends StatelessWidget {
                         card: card,
                         cardIndex: index,
                         onOpen: () => onOpenCard(card),
+                        onToggleSave: onToggleSave == null ? null : () => onToggleSave!(card),
                       ),
                     ),
                   ],
@@ -210,11 +213,12 @@ class _DeckPeekCard extends StatelessWidget {
 }
 
 class _DeckFrontCard extends StatelessWidget {
-  const _DeckFrontCard({required this.card, required this.cardIndex, required this.onOpen});
+  const _DeckFrontCard({required this.card, required this.cardIndex, required this.onOpen, this.onToggleSave});
 
   final CardModel card;
   final int cardIndex;
   final VoidCallback onOpen;
+  final VoidCallback? onToggleSave;
 
   @override
   Widget build(BuildContext context) {
@@ -271,6 +275,11 @@ class _DeckFrontCard extends StatelessWidget {
                             ],
                           ),
                         ),
+                        if (onToggleSave != null)
+                          IconButton(
+                            onPressed: onToggleSave,
+                            icon: Icon(card.saved ? Icons.bookmark : Icons.bookmark_border, color: style.accent),
+                          ),
                       ],
                     ),
                     const SizedBox(height: 12),

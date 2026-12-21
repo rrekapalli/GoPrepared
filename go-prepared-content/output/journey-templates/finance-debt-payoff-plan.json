@@ -1,0 +1,72 @@
+{
+  "templateKey": "finance-debt-payoff-plan",
+  "classification": {
+    "journeyType": "Finance",
+    "journeySubtype": "Saving",
+    "activity": "Debt Payoff Plan",
+    "location": "",
+    "title": "Preparing for Debt Payoff Plan",
+    "confidence": 0.9
+  },
+  "cards": [
+    {
+      "title": "Overview",
+      "summary": "List balances and APRs, pick avalanche or snowball, and automate minimums plus extra principal.",
+      "category": "Finance",
+      "icon": "info",
+      "displayOrder": 0,
+      "detail": {
+        "dos": [],
+        "donts": [],
+        "emergencyContacts": [],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": "List balances and APRs, pick avalanche or snowball, and automate minimums plus extra principal."
+          },
+          {
+            "title": "Focus areas",
+            "body": "Balance list, APR order, Autopay, Emergency buffer"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Preparation Checklist",
+      "summary": "Documents, timing, and essentials for Debt Payoff Plan.",
+      "category": "Checklist",
+      "icon": "checklist",
+      "displayOrder": 1
+    },
+    {
+      "title": "Risks & Contingencies",
+      "summary": "What can go wrong and how to recover.",
+      "category": "Safety",
+      "icon": "safety",
+      "displayOrder": 2
+    }
+  ],
+  "checklist": [
+    {
+      "title": "Review requirements for Debt Payoff Plan",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Gather documents and confirmations",
+      "description": "",
+      "category": "Documents",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Set reminders for key deadlines",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 2,
+      "completed": false
+    }
+  ]
+}

@@ -17,4 +17,6 @@ public class Location {
     private String name;
     private String country;
     private String type;
+    private Double latitude;
+    private Double longitude;
 }

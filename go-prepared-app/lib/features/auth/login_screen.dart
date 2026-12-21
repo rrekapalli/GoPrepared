@@ -140,7 +140,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                         textAlign: TextAlign.center,
                       ),
                     ),
-                  _buildSignInButtons(context, canDevLogin, config),
+                  _buildSignInButtons(context, canDevLogin, config, oauthAsync),
                 ],
               ),
             ),
@@ -150,7 +150,12 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     );
   }
 
-  Widget _buildSignInButtons(BuildContext context, bool canDevLogin, OAuthConfig config) {
+  Widget _buildSignInButtons(
+    BuildContext context,
+    bool canDevLogin,
+    OAuthConfig config,
+    AsyncValue<OAuthConfig> oauthAsync,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

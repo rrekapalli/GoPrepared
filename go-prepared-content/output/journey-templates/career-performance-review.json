@@ -1,0 +1,72 @@
+{
+  "templateKey": "career-performance-review",
+  "classification": {
+    "journeyType": "Career",
+    "journeySubtype": "Interview",
+    "activity": "Performance Review",
+    "location": "",
+    "title": "Preparing for Performance Review",
+    "confidence": 0.9
+  },
+  "cards": [
+    {
+      "title": "Overview",
+      "summary": "Collect accomplishments, feedback, and goals. Prepare a concise self-review and compensation talking points.",
+      "category": "Career",
+      "icon": "info",
+      "displayOrder": 0,
+      "detail": {
+        "dos": [],
+        "donts": [],
+        "emergencyContacts": [],
+        "sections": [
+          {
+            "title": "Overview",
+            "body": "Collect accomplishments, feedback, and goals. Prepare a concise self-review and compensation talking points."
+          },
+          {
+            "title": "Focus areas",
+            "body": "Win log, Peer feedback, Goals, Compensation"
+          }
+        ]
+      }
+    },
+    {
+      "title": "Preparation Checklist",
+      "summary": "Documents, timing, and essentials for Performance Review.",
+      "category": "Checklist",
+      "icon": "checklist",
+      "displayOrder": 1
+    },
+    {
+      "title": "Risks & Contingencies",
+      "summary": "What can go wrong and how to recover.",
+      "category": "Safety",
+      "icon": "safety",
+      "displayOrder": 2
+    }
+  ],
+  "checklist": [
+    {
+      "title": "Review requirements for Performance Review",
+      "description": "",
+      "category": "Planning",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Gather documents and confirmations",
+      "description": "",
+      "category": "Documents",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Set reminders for key deadlines",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 2,
+      "completed": false
+    }
+  ]
+}

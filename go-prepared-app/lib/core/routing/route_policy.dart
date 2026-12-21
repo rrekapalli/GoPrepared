@@ -8,7 +8,9 @@ bool isProtectedRoute(String location) {
   return location.startsWith('/home') ||
       location.startsWith('/journeys') ||
       location.startsWith('/me') ||
-      location.startsWith('/cards');
+      location.startsWith('/cards') ||
+      location.startsWith('/saved') ||
+      location.startsWith('/notifications');
 }
 
 bool isOAuthCallbackUri(Uri uri) {

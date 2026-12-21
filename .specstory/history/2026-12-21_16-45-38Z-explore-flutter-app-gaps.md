@@ -1939,4 +1939,50 @@ _**Agent (composer-2.5)**_
 | **`shared_preferences`** | Access token on web |
 | **Hive / sqflite / drift** | **Not in** `pubspec.yaml` |
 | **Offline prep kits** | **None** — only in-memory/API + demo fallback |
-| **Notification prefs** | **None** —
+| **Notification prefs** | **None** — profile switches are ephemeral state |
+
+---
+
+## 5. Maps / location (`pubspec.yaml`)
+
+**None.** No `google_maps_flutter`, `mapbox`, `geolocator`, or `location`. Map is UI-only (`Icons.map_outlined`) with empty handler.
+
+---
+
+## 6. Notification / push packages
+
+**None** in `pubspec.yaml` (no `firebase_messaging`, `flutter_local_notifications`, etc.). Bell + toggles are UI-only per `Docs\features\reminders-and-notifications.md`.
+
+---
+
+## 7. TODO / FIXME / placeholders (feature-related)
+
+- **Explore Map:** empty `onPressed` — `card_detail_screen.dart` ~211.
+- **Notifications:** optional callback never passed from shell — `app_shell.dart`.
+- **Discover feature cards:** copy-only offline/save/location — `discover_screen.dart`.
+- **Demo ask:** bottom sheet instead of API — `card_detail_screen.dart` ~81–101.
+- **No `TODO`/`FIXME` in Dart feature code** (only Android `build.gradle.kts` template TODOs).
+- **OAuth/platform stubs:** `*_stub.dart` exports for web/mobile — infrastructure, not product stubs.
+
+---
+
+## 8. Test coverage
+
+| Test | Location | Covers |
+|------|----------|--------|
+| **`App loads`** | `d:\Code\Personal\GoPrepared\go-prepared-app\test\widget_test.dart` | Pumps `GoPreparedApp`, expects `find.text('GoPrepared')` |
+| **iOS** | `ios\RunnerTests\RunnerTests.swift` | Empty placeholder `testExample` |
+
+No integration tests, no repository/router/auth/widget tests beyond the smoke test.
+
+---
+
+## Summary alignment with `Docs/features/`
+
+**Live in app (matches docs):** Navigation shell, guest Explore, signed-in discover → journey lifecycle, hub/deck/card/checklist, similar journeys, card ask, community contribute/vote on hub, checklist %, profile stats, auth gates.
+
+**Partial (docs say so):** Journey progress (resume banner + filters, not list bars/dashboard), notifications, maps button, knowledge graph (path + categories, not node browser), ask (card only).
+
+**Planned / latent (docs + code agree):** Saved cards, offline kits, semantic search UI, reputation/recommendations, global AI chat, tickets, `GoPreparedApi` facade, unused flags and `nodes()` / `askJourney()` / `KnowledgeApi.search`.
+
+**Reference:** `Docs\features\latent-client-surfaces.md` and `Docs\features\README.md` mirror this split explicitly.

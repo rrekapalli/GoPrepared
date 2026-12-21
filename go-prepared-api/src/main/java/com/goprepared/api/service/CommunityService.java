@@ -26,6 +26,10 @@ public class CommunityService {
     private final CommunityInsightRepository communityInsightRepository;
     private final CommunityInsightVoteRepository communityInsightVoteRepository;
     private final JourneyRepository journeyRepository;
+    private final ReputationService reputationService;
+    private final NotificationService notificationService;
+    private final com.goprepared.api.repository.UserPreferencesRepository userPreferencesRepository;
+    private final com.goprepared.api.repository.UserRepository userRepository;
 
     @Transactional(readOnly = true)
     public List<CommunityInsightResponse> listInsights(Long journeyId) {
@@ -70,7 +74,24 @@ public class CommunityService {
                 .status("ACTIVE")
                 .createdAt(Instant.now())
                 .build();
-        return toResponse(communityInsightRepository.save(entity));
+        CommunityInsightResponse response = toResponse(communityInsightRepository.save(entity));
+        reputationService.recompute(user);
+        notifyCommunityAlerts(user, journey, entity.getTitle());
+        return response;
+    }
+
+    private void notifyCommunityAlerts(User author, Journey journey, String title) {
+        for (var prefs : userPreferencesRepository.findByCommunityAlertsTrue()) {
+            if (prefs.getUserId().equals(author.getId())) {
+                continue;
+            }
+            userRepository.findById(prefs.getUserId()).ifPresent(recipient -> notificationService.notify(
+                    recipient,
+                    journey,
+                    "COMMUNITY",
+                    "New community insight",
+                    title));
+        }
     }
 
     @Transactional
@@ -104,6 +125,9 @@ public class CommunityService {
             }
         }
         communityInsightRepository.save(insight);
+        if (insight.getUser() != null) {
+            reputationService.recompute(insight.getUser());
+        }
         return new VoteInsightResponse(insight.getId(), insight.getVotes(), request.helpful());
     }
 
@@ -115,7 +139,8 @@ public class CommunityService {
                 e.getContent(),
                 e.getJourneyContext(),
                 e.getSeverity(),
-                e.getVotes());
+                e.getVotes(),
+                e.getConfirmationCount());
     }
 
     private record ScoredInsight(CommunityInsightEntity insight, int score) {}

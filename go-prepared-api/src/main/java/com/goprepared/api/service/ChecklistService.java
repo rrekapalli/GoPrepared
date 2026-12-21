@@ -25,6 +25,7 @@ public class ChecklistService {
     private final JourneyRepository journeyRepository;
     private final JourneyClassificationWorkflow classificationWorkflow;
     private final ChecklistGenerationWorkflow checklistGenerationWorkflow;
+    private final JourneyProgressService journeyProgressService;
 
     @Transactional
     public ChecklistResponse getOrGenerateChecklist(User user, Long journeyId) {
@@ -32,7 +33,7 @@ public class ChecklistService {
         List<ChecklistItemEntity> items = checklistItemRepository.findByJourneyOrderByDisplayOrderAsc(journey);
         if (items.isEmpty()) {
             JourneyClassification classification = classificationWorkflow.classify(journey.getOriginalQuery());
-            checklistGenerationWorkflow.generate(classification).forEach(ci -> checklistItemRepository.save(
+            checklistGenerationWorkflow.generate(classification, journey.getOriginalQuery()).forEach(ci -> checklistItemRepository.save(
                     ChecklistItemEntity.builder()
                             .journey(journey)
                             .title(ci.title())
@@ -42,6 +43,7 @@ public class ChecklistService {
                             .completed(false)
                             .build()));
             items = checklistItemRepository.findByJourneyOrderByDisplayOrderAsc(journey);
+            journeyProgressService.recompute(journey);
         }
         return toResponse(journey, items);
     }
@@ -56,7 +58,7 @@ public class ChecklistService {
         }
         item.setCompleted(completed);
         checklistItemRepository.save(item);
-        updateJourneyProgress(item.getJourney());
+        journeyProgressService.recompute(item.getJourney());
         return toItemResponse(item);
     }
 
@@ -78,6 +80,7 @@ public class ChecklistService {
                 .userAdded(true)
                 .build();
         checklistItemRepository.save(item);
+        journeyProgressService.recompute(journey);
         return toItemResponse(item);
     }
 
@@ -91,7 +94,7 @@ public class ChecklistService {
         }
         Journey journey = item.getJourney();
         checklistItemRepository.delete(item);
-        updateJourneyProgress(journey);
+        journeyProgressService.recompute(journey);
     }
 
     @Transactional
@@ -104,18 +107,8 @@ public class ChecklistService {
         }
         item.setCompleted(!item.isCompleted());
         checklistItemRepository.save(item);
-        updateJourneyProgress(item.getJourney());
+        journeyProgressService.recompute(item.getJourney());
         return toItemResponse(item);
-    }
-
-    private void updateJourneyProgress(Journey journey) {
-        long total = checklistItemRepository.countByJourney(journey);
-        if (total == 0) return;
-        long done = checklistItemRepository.countByJourneyAndCompletedTrue(journey);
-        int cardProgress = journey.getProgressPercent();
-        int checklistProgress = (int) (done * 100 / total);
-        journey.setProgressPercent((cardProgress + checklistProgress) / 2);
-        journeyRepository.save(journey);
     }
 
     private ChecklistResponse toResponse(Journey journey, List<ChecklistItemEntity> items) {

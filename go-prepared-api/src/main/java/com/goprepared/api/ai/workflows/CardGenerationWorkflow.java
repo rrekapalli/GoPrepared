@@ -31,7 +31,7 @@ public class CardGenerationWorkflow {
         if (fallbackToStatic && template.isPresent()) {
             List<PreparationCard> cards = staticContent.cardsFromTemplate(template.get());
             if (!cards.isEmpty()) {
-                return cards;
+                return padDeck(cards, classification);
             }
         }
         return generateWithAi(classification, template.orElse(null));
@@ -39,12 +39,14 @@ public class CardGenerationWorkflow {
 
     private List<PreparationCard> generateWithAi(JourneyClassification classification, ContentTemplate template) {
         if (chatClientBuilder.isEmpty()) {
-            return template != null ? staticContent.cardsFromTemplate(template) : List.of();
+            return template != null
+                    ? padDeck(staticContent.cardsFromTemplate(template), classification)
+                    : padDeck(List.of(), classification);
         }
         try {
             String context = template != null ? staticContent.buildContextSnippet(template) : "";
             String prompt = """
-                Generate 8 preparation cards as JSON array under key "cards".
+                Generate 8 to 15 preparation cards as JSON array under key "cards".
                 Each card: title, summary, category, icon, displayOrder.
                 Journey: %s / %s / %s
                 Context: %s
@@ -58,13 +60,45 @@ public class CardGenerationWorkflow {
 
             String response = chatClientBuilder.get().build().prompt(prompt).call().content();
             GenerateCardsResponse parsed = objectMapper.readValue(response, GenerateCardsResponse.class);
-            return parsed.cards();
+            return padDeck(parsed.cards() == null ? List.of() : parsed.cards(), classification);
         } catch (Exception ex) {
             log.warn("AI card generation failed: {}", ex.getMessage());
             if (template != null) {
-                return staticContent.cardsFromTemplate(template);
+                return padDeck(staticContent.cardsFromTemplate(template), classification);
             }
-            return List.of();
+            return padDeck(List.of(), classification);
         }
+    }
+
+    private List<PreparationCard> padDeck(List<PreparationCard> cards, JourneyClassification classification) {
+        List<PreparationCard> deck = new java.util.ArrayList<>(cards);
+        String[] extras = {
+            "Timeline and deadlines",
+            "Documents and bookings",
+            "Budget and payments",
+            "Health and safety",
+            "Local rules and etiquette",
+            "Packing and gear",
+            "On-the-day plan",
+            "Backup options"
+        };
+        int order = deck.size();
+        for (String title : extras) {
+            if (deck.size() >= 8) {
+                break;
+            }
+            boolean exists = deck.stream().anyMatch(c -> c.title() != null && c.title().equalsIgnoreCase(title));
+            if (exists) {
+                continue;
+            }
+            deck.add(new PreparationCard(
+                    title,
+                    "Key preparation notes for " + classification.title() + ".",
+                    "Preparation",
+                    "checklist",
+                    order++,
+                    null));
+        }
+        return deck;
     }
 }

@@ -1,6 +1,6 @@
 # Community Reputation, Verification, and Recommendations
 
-**Status:** Planned
+**Status:** Live
 
 MVP 4 aims for network effects: trusted contributors, confirmed insights, and recommendations drawn from what other preparers found useful.
 

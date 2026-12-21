@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../core/location/map_launcher.dart';
+import '../../core/location/weather_provider.dart';
+import '../../core/offline/prep_kit_cache.dart';
 import '../../core/theme/app_colors.dart';
 import '../../data/demo/demo_data.dart';
 import '../../data/models/ai_models.dart';
@@ -24,6 +27,11 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
   CardModel? _nextCard;
   bool _loading = true;
   bool _asking = false;
+  bool _saved = false;
+  int? _conversationId;
+  final List<Map<String, String>> _history = [];
+  String? _liveWeather;
+  final WeatherProvider _weatherProvider = CardDetailWeatherProvider();
 
   String get _deckFallback {
     if (widget.journeyId != null) return '/journeys/${widget.journeyId}/deck';
@@ -61,9 +69,19 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
         final idx = cards.indexWhere((c) => c.id == widget.cardId);
         if (idx >= 0 && idx < cards.length - 1) next = cards[idx + 1];
       }
+      if (widget.journeyId != null) {
+        await PrepKitCache.saveKit(widget.journeyId!, {
+          'card': card.detail,
+          'cardId': card.id,
+          'title': card.title,
+        });
+      }
+      await _restoreConversation(repo, cardId: widget.cardId, journeyId: widget.journeyId);
+      final destination = (card.detail ?? {})['destinationLabel'] as String? ?? card.title;
+      _liveWeather = await _weatherProvider.weatherFor(destination);
       if (mounted) {
-        setState(() { _card = card; _nextCard = next; _loading = false; });
-        if (widget.journeyId != null && card != null && isChecklistCard(card)) {
+        setState(() { _card = card; _nextCard = next; _saved = card.saved; _loading = false; });
+        if (widget.journeyId != null && isChecklistCard(card)) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
             if (!mounted) return;
             openJourneyCard(context, card, widget.journeyId!, replace: true);
@@ -71,7 +89,67 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
         }
       }
     } catch (_) {
+      if (widget.journeyId != null) {
+        final kit = await PrepKitCache.kit(widget.journeyId!);
+        if (kit != null && mounted) {
+          setState(() {
+            _card = CardModel(
+              id: widget.cardId,
+              title: kit['title'] as String? ?? 'Cached card',
+              summary: '',
+              category: '',
+              icon: '',
+              displayOrder: 0,
+              viewed: true,
+              detail: kit['card'] as Map<String, dynamic>?,
+            );
+            _loading = false;
+          });
+          return;
+        }
+      }
       if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  Future<void> _restoreConversation(JourneyRepository repo, {int? cardId, int? journeyId}) async {
+    try {
+      final conversations = await repo.conversations();
+      Map<String, dynamic>? match;
+      for (final item in conversations) {
+        if (cardId != null && item['cardId'] == cardId) {
+          match = item;
+          break;
+        }
+        if (cardId == null && journeyId != null && item['journeyId'] == journeyId && item['cardId'] == null) {
+          match = item;
+          break;
+        }
+      }
+      if (match == null) return;
+      final detail = await repo.conversation(match['id'] as int);
+      _conversationId = match['id'] as int;
+      _history
+        ..clear()
+        ..addAll(((detail['messages'] as List?) ?? []).map((m) {
+          final map = m as Map<String, dynamic>;
+          return {'role': map['role'] as String? ?? '', 'content': map['content'] as String? ?? ''};
+        }));
+    } catch (_) {}
+  }
+
+  Future<void> _toggleSave() async {
+    if (DemoData.isDemoCard(widget.cardId)) return;
+    try {
+      final repo = ref.read(journeyRepositoryProvider);
+      if (_saved) {
+        await repo.unsaveCard(widget.cardId);
+      } else {
+        await repo.saveCard(widget.cardId);
+      }
+      if (mounted) setState(() => _saved = !_saved);
+    } catch (_) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Sign in to save cards')));
     }
   }
 
@@ -103,7 +181,16 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
 
     setState(() => _asking = true);
     try {
-      final answer = await ref.read(journeyRepositoryProvider).askCard(widget.cardId, question);
+      final result = await ref.read(journeyRepositoryProvider).chat(
+            message: question,
+            cardId: widget.cardId,
+            journeyId: widget.journeyId,
+            conversationId: _conversationId,
+          );
+      final answer = result['answer'] as String? ?? '';
+      _conversationId = result['conversationId'] as int? ?? _conversationId;
+      _history.add({'role': 'user', 'content': question});
+      _history.add({'role': 'assistant', 'content': answer});
       if (!mounted) return;
       showModalBottomSheet(
         context: context,
@@ -114,9 +201,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Answer', style: Theme.of(ctx).textTheme.titleLarge?.copyWith(color: AppColors.primary)),
+              Text('Conversation', style: Theme.of(ctx).textTheme.titleLarge?.copyWith(color: AppColors.primary)),
               const SizedBox(height: 12),
-              Text(answer),
+              ..._history.map((m) => Padding(
+                    padding: const EdgeInsets.only(bottom: 8),
+                    child: Text('${m['role'] == 'user' ? 'You' : 'GoPrepared'}: ${m['content']}'),
+                  )),
             ],
           ),
         ),
@@ -170,6 +260,12 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
       appBar: AppBar(
         leading: BackButton(onPressed: () => popOrGo(context, _deckFallback)),
         title: Text(card.category.contains('Travel') || destination.contains(',') ? 'Travel Info' : card.title),
+        actions: [
+          IconButton(
+            onPressed: _toggleSave,
+            icon: Icon(_saved ? Icons.bookmark : Icons.bookmark_border),
+          ),
+        ],
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 100),
@@ -179,7 +275,18 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
           _section('DO\'S', (detail['dos'] as List?)?.cast<String>() ?? [], Colors.blue.shade50, Icons.check_circle, Colors.green.shade700),
           _section('DON\'TS', (detail['donts'] as List?)?.cast<String>() ?? [], Colors.red.shade50, Icons.cancel, Colors.red.shade700),
           if (detail['currency'] != null) _infoCard('CURRENCY', _currencyText(detail['currency'] as Map)),
-          if (detail['weather'] != null) _infoCard('WEATHER', detail['weather'] as String),
+          if (_liveWeather != null && _liveWeather!.isNotEmpty)
+            _infoCard('WEATHER', _liveWeather!)
+          else if (detail['weather'] != null)
+            _infoCard('WEATHER', detail['weather'] as String),
+          if (_history.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            const Text('Conversation', style: TextStyle(fontWeight: FontWeight.bold)),
+            ..._history.map((m) => Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text('${m['role'] == 'user' ? 'You' : 'GoPrepared'}: ${m['content']}'),
+                )),
+          ],
           if (emergency.isNotEmpty) _emergencyCard(emergency),
           ...((detail['sections'] as List?) ?? []).map((s) {
             final m = s as Map<String, dynamic>;
@@ -208,7 +315,7 @@ class _CardDetailScreenState extends ConsumerState<CardDetailScreen> {
           ],
           const SizedBox(height: 12),
           OutlinedButton.icon(
-            onPressed: () {},
+            onPressed: () => MapLauncher.openPlace(destination),
             icon: const Icon(Icons.map_outlined),
             label: const Text('Explore Map'),
           ),

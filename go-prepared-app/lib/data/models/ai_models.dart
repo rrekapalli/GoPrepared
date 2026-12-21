@@ -105,6 +105,9 @@ class JourneyStatusModel {
     required this.cardsTotal,
     required this.checklistCompleted,
     required this.checklistTotal,
+    this.savedCards = 0,
+    this.tipCount = 0,
+    this.warningCount = 0,
   });
 
   final int journeyId;
@@ -114,6 +117,9 @@ class JourneyStatusModel {
   final int cardsTotal;
   final int checklistCompleted;
   final int checklistTotal;
+  final int savedCards;
+  final int tipCount;
+  final int warningCount;
 
   factory JourneyStatusModel.fromJson(Map<String, dynamic> json) => JourneyStatusModel(
         journeyId: json['journeyId'] as int,
@@ -123,6 +129,9 @@ class JourneyStatusModel {
         cardsTotal: json['cardsTotal'] as int? ?? 0,
         checklistCompleted: json['checklistCompleted'] as int? ?? 0,
         checklistTotal: json['checklistTotal'] as int? ?? 0,
+        savedCards: json['savedCards'] as int? ?? 0,
+        tipCount: json['tipCount'] as int? ?? 0,
+        warningCount: json['warningCount'] as int? ?? 0,
       );
 }
 
@@ -135,6 +144,7 @@ class CardModel {
     required this.icon,
     required this.displayOrder,
     required this.viewed,
+    this.saved = false,
     this.detail,
   });
 
@@ -145,7 +155,20 @@ class CardModel {
   final String icon;
   final int displayOrder;
   final bool viewed;
+  final bool saved;
   final Map<String, dynamic>? detail;
+
+  CardModel copyWith({bool? saved}) => CardModel(
+        id: id,
+        title: title,
+        summary: summary,
+        category: category,
+        icon: icon,
+        displayOrder: displayOrder,
+        viewed: viewed,
+        saved: saved ?? this.saved,
+        detail: detail,
+      );
 
   factory CardModel.fromJson(Map<String, dynamic> json) => CardModel(
         id: json['id'] as int,
@@ -155,6 +178,7 @@ class CardModel {
         icon: json['icon'] as String? ?? '',
         displayOrder: json['displayOrder'] as int? ?? 0,
         viewed: json['viewed'] as bool? ?? false,
+        saved: json['saved'] as bool? ?? false,
         detail: json['detail'] as Map<String, dynamic>?,
       );
 }
@@ -329,6 +353,7 @@ class CommunityInsightModel {
     this.journeyContext,
     this.severity,
     required this.votes,
+    this.confirmationCount = 0,
   });
 
   final int id;
@@ -338,6 +363,7 @@ class CommunityInsightModel {
   final String? journeyContext;
   final String? severity;
   final int votes;
+  final int confirmationCount;
 
   factory CommunityInsightModel.fromJson(Map<String, dynamic> json) => CommunityInsightModel(
         id: json['id'] as int,
@@ -347,6 +373,7 @@ class CommunityInsightModel {
         journeyContext: json['journeyContext'] as String?,
         severity: json['severity'] as String?,
         votes: json['votes'] as int? ?? 0,
+        confirmationCount: json['confirmationCount'] as int? ?? 0,
       );
 }
 
@@ -372,10 +399,26 @@ class ProfileStatsModel {
     required this.cardsCompleted,
     required this.checklistItemsCompleted,
     required this.impactScore,
+    this.savedCards = 0,
+    this.contributionScore = 0,
+    this.verifiedContributor = false,
   });
 
   final int journeysCreated;
   final int cardsCompleted;
   final int checklistItemsCompleted;
   final int impactScore;
+  final int savedCards;
+  final int contributionScore;
+  final bool verifiedContributor;
+
+  factory ProfileStatsModel.fromJson(Map<String, dynamic> json) => ProfileStatsModel(
+        journeysCreated: json['journeysCreated'] as int? ?? 0,
+        cardsCompleted: json['cardsCompleted'] as int? ?? 0,
+        checklistItemsCompleted: json['checklistDone'] as int? ?? json['checklistItemsCompleted'] as int? ?? 0,
+        impactScore: json['impactScore'] as int? ?? 0,
+        savedCards: json['savedCards'] as int? ?? 0,
+        contributionScore: json['contributionScore'] as int? ?? 0,
+        verifiedContributor: json['verifiedContributor'] as bool? ?? false,
+      );
 }

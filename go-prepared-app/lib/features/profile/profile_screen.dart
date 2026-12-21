@@ -27,6 +27,7 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
   void initState() {
     super.initState();
     _loadStats();
+    _loadPreferences();
   }
 
   Future<void> _loadStats() async {
@@ -43,6 +44,29 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
     } catch (_) {
       if (mounted) setState(() => _loadingStats = false);
     }
+  }
+
+  Future<void> _loadPreferences() async {
+    try {
+      await ref.read(sessionProvider.future);
+      final prefs = await ref.read(journeyRepositoryProvider).preferences();
+      if (!mounted) return;
+      setState(() {
+        _reminders = prefs['reminders'] as bool? ?? true;
+        _checklistUpdates = prefs['checklistUpdates'] as bool? ?? true;
+        _communityAlerts = prefs['communityAlerts'] as bool? ?? false;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _savePreferences() async {
+    try {
+      await ref.read(journeyRepositoryProvider).updatePreferences(
+            reminders: _reminders,
+            checklistUpdates: _checklistUpdates,
+            communityAlerts: _communityAlerts,
+          );
+    } catch (_) {}
   }
 
   Future<void> _signOut() async {
@@ -87,10 +111,14 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
             ),
             Text(user.email, style: TextStyle(color: Colors.grey.shade600), textAlign: TextAlign.center),
             const SizedBox(height: 8),
-            const Center(
+            Center(
               child: Chip(
-                avatar: Icon(Icons.check_circle, size: 16, color: Colors.green),
-                label: Text('Account Connected'),
+                avatar: Icon(
+                  stats?.verifiedContributor == true ? Icons.verified : Icons.check_circle,
+                  size: 16,
+                  color: Colors.green,
+                ),
+                label: Text(stats?.verifiedContributor == true ? 'Verified contributor' : 'Account Connected'),
               ),
             ),
             const SizedBox(height: 24),
@@ -109,6 +137,8 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
                   _StatCard('${stats?.cardsCompleted ?? 0}', 'Cards Completed'),
                   _StatCard('${stats?.checklistItemsCompleted ?? 0}', 'Checklist Done'),
                   _StatCard('${stats?.impactScore ?? 0}', 'Impact Score'),
+                  _StatCard('${stats?.savedCards ?? 0}', 'Saved Cards'),
+                  _StatCard('${stats?.contributionScore ?? 0}', 'Contribution'),
                 ],
               ),
             const SizedBox(height: 24),
@@ -120,19 +150,41 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
               title: const Text('Reminders'),
               subtitle: const Text('Journey deadlines and prep nudges'),
               value: _reminders,
-              onChanged: (v) => setState(() => _reminders = v),
+              onChanged: (v) {
+                setState(() => _reminders = v);
+                _savePreferences();
+              },
             ),
             SwitchListTile(
               title: const Text('Checklist Updates'),
               subtitle: const Text('When checklist items are suggested'),
               value: _checklistUpdates,
-              onChanged: (v) => setState(() => _checklistUpdates = v),
+              onChanged: (v) {
+                setState(() => _checklistUpdates = v);
+                _savePreferences();
+              },
             ),
             SwitchListTile(
               title: const Text('Community Alerts'),
               subtitle: const Text('New tips for your journey types'),
               value: _communityAlerts,
-              onChanged: (v) => setState(() => _communityAlerts = v),
+              onChanged: (v) {
+                setState(() => _communityAlerts = v);
+                _savePreferences();
+              },
+            ),
+            const SizedBox(height: 8),
+            ListTile(
+              leading: const Icon(Icons.bookmark_border),
+              title: const Text('Saved cards'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/saved'),
+            ),
+            ListTile(
+              leading: const Icon(Icons.support_agent),
+              title: const Text('Support tickets'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/me/tickets'),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(

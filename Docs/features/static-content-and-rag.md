@@ -6,7 +6,7 @@ Runtime answers are grounded in curated preparation content. The API retrieves m
 
 ## What is retrieved
 
-Imported `content_templates` hold classification, cards, and (for travel) checklist samples. `StaticContentRetrievalService` scores templates by keyword overlap on query, location, activity, title, and type.
+Imported `content_templates` hold classification, cards, and checklist samples. `StaticContentRetrievalService` prefers embedding nearest neighbors, then scores templates by keyword overlap on query, location, activity, title, and type.
 
 That snippet is used for:
 

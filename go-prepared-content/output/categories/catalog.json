@@ -22,11 +22,26 @@
   {
     "name": "Career",
     "icon": "briefcase",
-    "journeyCount": 42
+    "journeyCount": 120
   },
   {
     "name": "Finance",
     "icon": "bank",
-    "journeyCount": 38
+    "journeyCount": 108
+  },
+  {
+    "name": "Government",
+    "icon": "account_balance",
+    "journeyCount": 96
+  },
+  {
+    "name": "Events",
+    "icon": "event",
+    "journeyCount": 96
+  },
+  {
+    "name": "Personal",
+    "icon": "person",
+    "journeyCount": 96
   }
 ]

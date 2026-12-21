@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -11,6 +10,7 @@ import 'core/theme/app_theme.dart';
 import 'data/repositories/auth_repository.dart';
 import 'features/auth/auth_providers.dart';
 import 'core/network/api_client.dart';
+import 'core/notifications/local_reminder_scheduler.dart';
 
 /// Prevents Material 3 primary-colored stretch glow on web scroll.
 class _AppScrollBehavior extends MaterialScrollBehavior {
@@ -52,6 +52,8 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   configureUrlStrategy();
   AppConfig.init();
+  await LocalReminderScheduler.init();
+  await PushTokenRegistrar().register();
   var hasStoredToken = false;
   try {
     final storedToken = await tokenStorage.readToken().timeout(const Duration(seconds: 3));

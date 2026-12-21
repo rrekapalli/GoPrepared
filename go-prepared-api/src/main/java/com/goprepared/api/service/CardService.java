@@ -14,11 +14,9 @@ import com.goprepared.api.domain.Journey;
 import com.goprepared.api.domain.User;
 import com.goprepared.api.repository.CardDetailRepository;
 import com.goprepared.api.repository.CardRepository;
-import com.goprepared.api.repository.JourneyRepository;
 import com.goprepared.api.web.dto.ApiDtos.AskResponse;
 import com.goprepared.api.web.dto.ApiDtos.CardResponse;
 import jakarta.persistence.EntityNotFoundException;
-import java.util.List;
 import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -30,10 +28,12 @@ public class CardService {
 
     private final CardRepository cardRepository;
     private final CardDetailRepository cardDetailRepository;
-    private final JourneyRepository journeyRepository;
     private final JourneyClassificationWorkflow classificationWorkflow;
     private final CardExpansionWorkflow cardExpansionWorkflow;
     private final UserQueryWorkflow userQueryWorkflow;
+    private final JourneyProgressService journeyProgressService;
+    private final SavedCardService savedCardService;
+    private final SearchService searchService;
     private final ObjectMapper objectMapper;
 
     @Transactional
@@ -45,8 +45,8 @@ public class CardService {
         if (cardDetailRepository.findByCard(card).isEmpty()) {
             expandCard(card);
         }
-        updateJourneyProgress(card.getJourney());
-        return toResponse(card);
+        journeyProgressService.recompute(card.getJourney());
+        return toResponse(user, card);
     }
 
     @Transactional(readOnly = true)
@@ -73,14 +73,7 @@ public class CardService {
         Map<String, Object> content = objectMapper.convertValue(expanded, Map.class);
         cardDetailRepository.save(
                 CardDetailEntity.builder().card(card).content(content).build());
-    }
-
-    private void updateJourneyProgress(Journey journey) {
-        List<Card> cards = cardRepository.findByJourneyOrderByDisplayOrderAsc(journey);
-        if (cards.isEmpty()) return;
-        long viewed = cards.stream().filter(Card::isViewed).count();
-        journey.setProgressPercent((int) (viewed * 100 / cards.size()));
-        journeyRepository.save(journey);
+        searchService.indexJourney(journey, cardRepository.findByJourneyOrderByDisplayOrderAsc(journey));
     }
 
     private Card getOwnedCard(User user, Long cardId) {
@@ -93,7 +86,7 @@ public class CardService {
         return card;
     }
 
-    private CardResponse toResponse(Card card) {
+    private CardResponse toResponse(User user, Card card) {
         Map<String, Object> detail = cardDetailRepository
                 .findByCard(card)
                 .map(CardDetailEntity::getContent)
@@ -106,6 +99,7 @@ public class CardService {
                 card.getIcon(),
                 card.getDisplayOrder(),
                 card.isViewed(),
+                savedCardService.isSaved(user, card),
                 detail);
     }
 }

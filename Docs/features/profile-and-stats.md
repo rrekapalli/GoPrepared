@@ -1,6 +1,6 @@
 # Profile and Stats
 
-**Status:** Partial
+**Status:** Live
 
 **Me** is the signed-in user’s account surface: identity, preparation stats, notification preferences, and sign out.
 

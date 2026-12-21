@@ -38,6 +38,10 @@ public class JourneyService {
     private final CardExpansionWorkflow cardExpansionWorkflow;
     private final UserQueryWorkflow userQueryWorkflow;
     private final StaticContentRetrievalService staticContent;
+    private final JourneyProgressService journeyProgressService;
+    private final KnowledgeExtractionWorkflow knowledgeExtractionWorkflow;
+    private final KnowledgeGraphService knowledgeGraphService;
+    private final SearchService searchService;
     private final ObjectMapper objectMapper;
 
     @Transactional
@@ -84,6 +88,9 @@ public class JourneyService {
         }
         journey.setStatus("ACTIVE");
         journeyRepository.save(journey);
+        journeyProgressService.recompute(journey);
+        knowledgeGraphService.upsert(knowledgeExtractionWorkflow.extract(classification, cards));
+        searchService.indexJourney(journey, cardRepository.findByJourneyOrderByDisplayOrderAsc(journey));
         return new GenerateJourneyResponse(journey.getId(), cards.size());
     }
 
@@ -111,6 +118,24 @@ public class JourneyService {
     public List<SimilarJourneyResponse> findSimilar(User user, String query) {
         String q = query.toLowerCase(Locale.ROOT).trim();
         Map<Long, SimilarJourneyResponse> results = new LinkedHashMap<>();
+        for (var hit : searchService.search(user, query)) {
+            if ("journey".equals(hit.kind()) && hit.id() != null && hit.id() > 0) {
+                journeyRepository.findById(hit.id()).ifPresent(journey -> results.putIfAbsent(
+                        journey.getId(),
+                        new SimilarJourneyResponse(
+                                journey.getId(),
+                                journey.getTitle(),
+                                journey.getOriginalQuery(),
+                                "journey",
+                                journey.getProgressPercent())));
+            }
+            if ("template".equals(hit.kind()) && hit.id() != null) {
+                long syntheticId = -hit.id();
+                results.putIfAbsent(
+                        syntheticId,
+                        new SimilarJourneyResponse(syntheticId, hit.title(), hit.title(), "template", 0));
+            }
+        }
 
         for (Journey journey : journeyRepository.findByUserOrderByCreatedAtDesc(user)) {
             if (matchesQuery(q, journey.getTitle(), journey.getOriginalQuery()) && !results.containsKey(journey.getId())) {
@@ -202,6 +227,7 @@ public class JourneyService {
                 card.getIcon(),
                 card.getDisplayOrder(),
                 card.isViewed(),
+                false,
                 null);
     }
 

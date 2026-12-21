@@ -45,5 +45,28 @@
       "icon": "recovery",
       "displayOrder": 2
     }
+  ],
+  "checklist": [
+    {
+      "title": "Confirm fasting and medication instructions",
+      "description": "",
+      "category": "Health",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Arrange a ride home",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Pack ID, insurance, and medication list",
+      "description": "",
+      "category": "Documents",
+      "displayOrder": 2,
+      "completed": false
+    }
   ]
 }

@@ -1,6 +1,6 @@
 # Ask About a Preparation
 
-**Status:** Partial
+**Status:** Live
 
 GoPrepared is built around structured journeys. Follow-up questions are answered in context of a card or a whole journey, so the user can go deeper without leaving the prep kit.
 

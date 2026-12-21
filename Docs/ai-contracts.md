@@ -16,9 +16,9 @@ Source of truth: [contracts/ai/](../contracts/ai/)
 |------|---------------------|----------------------|
 | JourneyClassification | Yes | Template metadata |
 | PreparationCard | Yes | Journey templates |
-| ChecklistItem | Stub | Future |
-| KnowledgeNode/Edge | Stub | Yes |
-| CommunityInsight | Stub | Featured seeds |
+| ChecklistItem | Yes | Journey templates |
+| KnowledgeNode/Edge | Yes | Yes |
+| CommunityInsight | Contribute/vote/confirm | Featured seeds |
 
 ## Example: PreparationCard.detail
 

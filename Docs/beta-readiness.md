@@ -47,6 +47,5 @@ curl -X POST http://localhost:8080/api/v1/journeys \
 ## Known beta limitations
 
 - Google + Microsoft OAuth with hybrid access (Explore public; journeys require sign-in). See [Docs/oauth-setup.md](oauth-setup.md).
-- Map "Explore Map" button is placeholder
-- Notification toggles are local-only (no push yet)
-- Profile impact score is computed client-side from journey status
+- Live Google Maps / weather / FCM remain behind provider hooks; maps open externally and reminders use the in-app inbox plus local notifications
+- Partner public API requires `GOPREPARED_PARTNER_API_KEY` or a stored partner key hash

@@ -52,5 +52,28 @@
       "icon": "recovery",
       "displayOrder": 3
     }
+  ],
+  "checklist": [
+    {
+      "title": "Confirm registration and bib pickup",
+      "description": "",
+      "category": "Logistics",
+      "displayOrder": 0,
+      "completed": false
+    },
+    {
+      "title": "Pack race kit and nutrition",
+      "description": "",
+      "category": "Gear",
+      "displayOrder": 1,
+      "completed": false
+    },
+    {
+      "title": "Plan warm-up and pacing",
+      "description": "",
+      "category": "Training",
+      "displayOrder": 2,
+      "completed": false
+    }
   ]
 }

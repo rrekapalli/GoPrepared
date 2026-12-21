@@ -34,6 +34,13 @@ goprepared:
     provider: ${GOPREPARED_AI_PROVIDER:ollama}
     structured-output: true
     fallback-to-static: true
+    embedding-model: ${GOPREPARED_EMBEDDING_MODEL:nomic-embed-text}
+  maps:
+    live-geocoding: false
+  weather:
+    live-enabled: false
+  partner:
+    bootstrap-key: ${GOPREPARED_PARTNER_API_KEY:}
   jwt:
     secret: ${JWT_SECRET:dev-secret-change-in-production-min-32-chars!!}
     expiration-ms: 86400000

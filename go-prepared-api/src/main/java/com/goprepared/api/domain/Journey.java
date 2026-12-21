@@ -2,6 +2,7 @@ package com.goprepared.api.domain;
 
 import jakarta.persistence.*;
 import java.time.Instant;
+import java.time.LocalDate;
 import lombok.*;
 
 @Entity
@@ -45,6 +46,9 @@ public class Journey {
 
     @Column(name = "progress_percent")
     private int progressPercent;
+
+    @Column(name = "event_date")
+    private LocalDate eventDate;
 
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
